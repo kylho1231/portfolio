@@ -204,7 +204,6 @@
           <svg class="sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
           <svg class="sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
-        <button class="command-trigger icon-button" type="button" aria-label="Open quick navigation" aria-haspopup="dialog" title="Quick navigation (Ctrl or Command K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>⌘ K</kbd></button>
         <button class="theme-toggle icon-button" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch color theme"><svg class="moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"/></svg><svg class="sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </div>
@@ -270,7 +269,6 @@
       <div class="container">
         <div class="home-directory-header">
           <h2 class="home-directory-title mono" id="home-directory-title">EXPLORE PORTFOLIO PAGES</h2>
-          <span class="mono" style="font-size: 10px; color: var(--muted);">ZERO LONG SCROLLING · DIRECT ACCESS</span>
         </div>
         <div class="home-pages-grid">
           <a class="home-page-card" href="about.html">
@@ -303,32 +301,9 @@
     </section>
 
   </main>
-  <footer class="site-footer container"><a class="footer-brand" href="index.html">je<span>.</span></a><p>Made with intention. Always evolving.<span>© <span data-year>2026</span> Jhon Kylho Estrabo</span></p><button class="footer-shortcuts text-link command-trigger" type="button" aria-haspopup="dialog">Quick navigation <kbd>⌘ K</kbd></button><a class="back-top" href="#top" aria-label="Back to top">↑</a></footer>
+  <footer class="site-footer container"><a class="footer-brand" href="index.html">je<span>.</span></a><p>Made with intention. Always evolving.<span>© <span data-year>2026</span> Jhon Kylho Estrabo</span></p><a class="back-top" href="#top" aria-label="Back to top">↑</a></footer>
 
 
-  <!-- Quick Command Palette Modal Dialog -->
-  <dialog class="command-dialog" aria-labelledby="command-title"><div class="dialog-topbar"><h2 id="command-title">Go somewhere.</h2><button class="icon-button command-close" type="button" aria-label="Close quick navigation">×</button></div><label class="sr-only" for="command-search">Search sections and actions</label><input id="command-search" type="search" placeholder="Search pages, projects, or actions…" autocomplete="off"><div class="command-list">
-    <button type="button" data-command="home"><span>00</span> Home / Overview <span>↗</span></button>
-    <button type="button" data-command="about"><span>01</span> About &amp; Credentials <span>↗</span></button>
-    <button type="button" data-command="skills"><span>02</span> Technical Skills &amp; Stack <span>↗</span></button>
-    <button type="button" data-command="work"><span>03</span> Selected Work (10 Projects) <span>↗</span></button>
-    <button type="button" data-command="aerial"><span>04</span> Aerial &amp; Drone Reel (5 Shots) <span>↗</span></button>
-    <button type="button" data-command="contact"><span>05</span> Get In Touch <span>↗</span></button>
-    <button type="button" data-command="wegotyou"><span>10</span> WE GOT YOU (Roadside Rescue &amp; Repair) <span>↗</span></button>
-    <button type="button" data-command="paknapak"><span>09</span> Pak na Pak (Dining &amp; Orders PWA) <span>↗</span></button>
-    <button type="button" data-command="queueflow"><span>08</span> SAC QueueFlow (Smart Campus Queue) <span>↗</span></button>
-    <button type="button" data-command="antiqueride"><span>07</span> AntiqueRide (Smart Tricycle Dispatch PWA) <span>↗</span></button>
-    <button type="button" data-command="antiquesupply"><span>06</span> AntiqueSupply (B2B Marketplace &amp; Supabase) <span>↗</span></button>
-    <button type="button" data-command="ecocollect"><span>05</span> EcoCollect SJ (Waste Tracking &amp; MENRO) <span>↗</span></button>
-    <button type="button" data-command="motorelease"><span>04</span> MotoRelease (Yamaha OR/CR Releasing) <span>↗</span></button>
-    <button type="button" data-command="scholarship"><span>03</span> SAC ISPSO ScholarLink (Next.js 14) <span>↗</span></button>
-    <button type="button" data-command="toda"><span>02</span> San Jose TODA (Android App) <span>↗</span></button>
-    <button type="button" data-command="aquaflow"><span>01</span> AquaFlow (Water Refill PWA) <span>↗</span></button>
-    <button type="button" data-command="github"><span>⌘</span> Open GitHub Profile (@kylho1231) <span>↗</span></button>
-    <button type="button" data-command="sound"><span>FX</span> Toggle Sound Effects <span>↗</span></button>
-    <button type="button" data-command="theme"><span>◐</span> Switch Dark / Light Theme <span>↗</span></button>
-    <button type="button" data-command="copy"><span>⧉</span> Copy page link <span>↗</span></button>
-  </div><p class="sr-only" id="command-status" role="status" aria-live="polite"></p><p class="command-empty" hidden>No matches. Try “About”, “Skills”, “AquaFlow”, or “Aerial”.</p><p class="command-hint mono">↑ ↓ TO NAVIGATE <span>ESC TO CLOSE</span></p></dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 
 
