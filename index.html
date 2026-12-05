@@ -190,6 +190,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#work">Projects</a></li>
+          <li><a href="#aerial">Aerial</a></li>
           <li><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
@@ -526,8 +527,9 @@
               <span class="skill-pill">Audio &amp; Sound Sync</span>
               <span class="skill-pill">Media Post-Production</span>
             </div>
-            <div class="domain-proof mono">
-              <strong>EXPERIENCE &amp; FOCUS:</strong> Aerial Landscape &amp; Community Mapping &middot; Commercial Brand Shoots &middot; Event Coverage &middot; Creative Short Form &amp; Documentaries
+            <div class="domain-proof domain-proof--with-link mono">
+              <span><strong>EXPERIENCE &amp; FOCUS:</strong> Aerial Landscape &amp; Community Mapping &middot; Commercial Brand Shoots &middot; Event Coverage &middot; Creative Short Form &amp; Documentaries</span>
+              <a class="domain-reel-link" href="#aerial">Watch Drone Shots <span aria-hidden="true">↓</span></a>
             </div>
           </article>
         </div>
@@ -1500,8 +1502,141 @@
       </div>
     </div></section>
 
-    <!-- 04 / Contact & Collaboration -->
-    <section class="contact section container" id="contact" aria-labelledby="contact-title"><div class="section-topline"><p class="eyebrow"><span>04 /</span> GET IN TOUCH</p></div><div class="contact-grid" data-reveal><div><h2 id="contact-title">Have a project?<br><em>Let’s build it well.</em><span aria-hidden="true">↗</span></h2><p>Available for software projects, internships,<br>and community-focused collaborations.</p></div>
+    <!-- 04 / Aerial Cinematography & Drone Reel -->
+    <section class="aerial section" id="aerial" aria-labelledby="aerial-title">
+      <div class="container">
+        <div class="section-topline">
+          <p class="eyebrow"><span>04 /</span> AERIAL &amp; DRONE REEL</p>
+        </div>
+        <div class="section-heading" data-reveal>
+          <h2 id="aerial-title">Ground to sky.<br><em>Aerial cinematography.</em></h2>
+        </div>
+
+        <div class="aerial-showcase" data-reveal>
+          <div class="aerial-stage-card">
+            <div class="aerial-stage-topbar">
+              <div class="aerial-stage-badges">
+                <span class="aerial-badge mono" id="aerial-shot-counter">SHOT 01 / 05</span>
+                <span class="aerial-spec-chip mono" id="aerial-shot-specs">1280×720 · 0:25</span>
+              </div>
+              <button type="button" class="aerial-audio-btn mono" id="aerial-audio-btn" aria-pressed="false" title="Unmute aerial clip audio">
+                <svg class="audio-muted-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                <svg class="audio-active-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="aerial-audio-label">MUTED · UNMUTE</span>
+              </button>
+            </div>
+
+            <div class="aerial-video-wrap">
+              <video id="aerial-player" controls playsinline muted preload="none" poster="videos/poster-1.jpg" src="videos/drone-1.mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+              <button type="button" class="aerial-play-overlay" id="aerial-play-overlay" aria-label="Play Shot 01: Mountain Ridge &amp; Rice Terraces">
+                <span class="aerial-play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <span class="aerial-play-caption mono">PLAY DRONE SHOT · 0:25</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="aerial-details-panel">
+            <span class="aerial-cat-chip mono" id="aerial-shot-cat">MOUNTAIN &amp; VALLEY REEL</span>
+            <h3 class="aerial-shot-title" id="aerial-shot-title">Mountain Ridge &amp; Rice Terraces</h3>
+            <p class="aerial-shot-desc" id="aerial-shot-desc">Golden-hour aerial flight climbing past sunlit Antique mountain ridges, terraced rice fields, and morning valley mist.</p>
+
+            <dl class="aerial-specs-list">
+              <div>
+                <dt class="mono">CAPTURE</dt>
+                <dd id="aerial-meta-capture">4K Source · 720p Web</dd>
+              </div>
+              <div>
+                <dt class="mono">DURATION</dt>
+                <dd id="aerial-meta-duration">0:25</dd>
+              </div>
+              <div>
+                <dt class="mono">AUDIO</dt>
+                <dd id="aerial-meta-audio">Edited Score (AAC)</dd>
+              </div>
+              <div>
+                <dt class="mono">DISCIPLINE</dt>
+                <dd id="aerial-meta-focus">Landscape Reveal</dd>
+              </div>
+            </dl>
+
+            <div class="aerial-nav-controls">
+              <button type="button" class="aerial-step-btn" id="aerial-prev-btn" aria-label="Previous drone shot">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Previous Shot</span>
+              </button>
+              <button type="button" class="aerial-step-btn" id="aerial-next-btn" aria-label="Next drone shot">
+                <span>Next Shot</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="aerial-filmstrip" role="group" aria-label="Select aerial drone shot">
+          <button type="button" class="aerial-thumb-btn active" data-shot="0" aria-pressed="true">
+            <span class="aerial-thumb-media">
+              <img src="videos/poster-1.jpg" width="320" height="180" loading="lazy" alt="Aerial view of sunlit green mountain peaks and rice terraces in Antique">
+              <span class="aerial-thumb-time mono">0:25</span>
+            </span>
+            <span class="aerial-thumb-meta">
+              <strong class="mono">01</strong>
+              <span>Mountain &amp; Terraces</span>
+            </span>
+          </button>
+
+          <button type="button" class="aerial-thumb-btn" data-shot="1" aria-pressed="false">
+            <span class="aerial-thumb-media">
+              <img src="videos/poster-2.jpg" width="320" height="180" loading="lazy" alt="Twilight orange and violet sunset sky overlooking the coastline and ocean">
+              <span class="aerial-thumb-time mono">0:29</span>
+            </span>
+            <span class="aerial-thumb-meta">
+              <strong class="mono">02</strong>
+              <span>Twilight Coastline</span>
+            </span>
+          </button>
+
+          <button type="button" class="aerial-thumb-btn" data-shot="2" aria-pressed="false">
+            <span class="aerial-thumb-media">
+              <img src="videos/poster-3.jpg" width="320" height="180" loading="lazy" alt="High coastal panorama of town roofs, shoreline, and mountain horizon">
+              <span class="aerial-thumb-time mono">0:26</span>
+            </span>
+            <span class="aerial-thumb-meta">
+              <strong class="mono">03</strong>
+              <span>Coastal Town Horizon</span>
+            </span>
+          </button>
+
+          <button type="button" class="aerial-thumb-btn" data-shot="3" aria-pressed="false">
+            <span class="aerial-thumb-media">
+              <img src="videos/poster-4.jpg" width="320" height="180" loading="lazy" alt="Low-altitude drone shot tracking players on a green football pitch">
+              <span class="aerial-thumb-time mono">0:18</span>
+            </span>
+            <span class="aerial-thumb-meta">
+              <strong class="mono">04</strong>
+              <span>Match Action Orbit</span>
+            </span>
+          </button>
+
+          <button type="button" class="aerial-thumb-btn" data-shot="4" aria-pressed="false">
+            <span class="aerial-thumb-media">
+              <img src="videos/poster-5.jpg" width="320" height="180" loading="lazy" alt="High-altitude overview of green athletic pitch, campus buildings, and ocean breakwaters">
+              <span class="aerial-thumb-time mono">0:59</span>
+            </span>
+            <span class="aerial-thumb-meta">
+              <strong class="mono">05</strong>
+              <span>Campus &amp; Coast Sweep</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Contact & Collaboration -->
+    <section class="contact section container" id="contact" aria-labelledby="contact-title"><div class="section-topline"><p class="eyebrow"><span>05 /</span> GET IN TOUCH</p></div><div class="contact-grid" data-reveal><div><h2 id="contact-title">Have a project?<br><em>Let’s build it well.</em><span aria-hidden="true">↗</span></h2><p>Available for software projects, internships,<br>and community-focused collaborations.</p></div>
       <div class="contact-actions">
         <!-- Quick Inquiry Topic Selector -->
         <div class="quick-inquiry-box">
@@ -1550,7 +1685,8 @@
     <button type="button" data-command="about"><span>01</span> About &amp; Credentials <span>↗</span></button>
     <button type="button" data-command="skills"><span>02</span> Technical Skills &amp; Stack <span>↗</span></button>
     <button type="button" data-command="work"><span>03</span> Selected Work (10 Projects) <span>↗</span></button>
-    <button type="button" data-command="contact"><span>04</span> Get In Touch <span>↗</span></button>
+    <button type="button" data-command="aerial"><span>04</span> Aerial &amp; Drone Reel (5 Shots) <span>↗</span></button>
+    <button type="button" data-command="contact"><span>05</span> Get In Touch <span>↗</span></button>
     <button type="button" data-command="wegotyou"><span>10</span> WE GOT YOU (Roadside Rescue &amp; Repair) <span>↗</span></button>
     <button type="button" data-command="paknapak"><span>09</span> Pak na Pak (Dining &amp; Orders PWA) <span>↗</span></button>
     <button type="button" data-command="queueflow"><span>08</span> SAC QueueFlow (Smart Campus Queue) <span>↗</span></button>

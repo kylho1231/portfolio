@@ -779,3 +779,434 @@ dialog::backdrop { background: #07110cd4; backdrop-filter: blur(8px); }
 .wgy-btn-dispatch { width: 100%; padding: 9px 12px; background: #dc2626; color: #fff; border: 1px solid #f87171; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .wgy-btn-dispatch:hover { background: #b91c1c; transform: translateY(-1px); }
 .wgy-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid #1e293b; font-size: 9px; color: #94a3b8; }
+
+
+/* ==========================================================================
+   Aerial Cinematography & Drone Reel Showcase (#aerial)
+   ========================================================================== */
+.domain-proof--with-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.domain-reel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.domain-reel-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.aerial {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.aerial-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.aerial-stage-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.45);
+  transition: border-color .25s ease;
+}
+
+.aerial-stage-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.aerial-stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 4px;
+}
+
+.aerial-stage-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aerial-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.aerial-spec-chip {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.aerial-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.aerial-audio-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.aerial-audio-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.aerial-audio-btn .audio-active-icon { display: none; }
+.aerial-audio-btn[aria-pressed="true"] .audio-active-icon { display: inline-block; color: var(--accent); }
+.aerial-audio-btn[aria-pressed="true"] .audio-muted-icon { display: none; }
+
+.aerial-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05080f;
+  border: 1px solid var(--line);
+}
+
+.aerial-video-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #05080f;
+}
+
+.aerial-play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(to top, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.25) 55%, rgba(6, 10, 18, 0.15) 100%);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+
+.aerial-play-overlay[hidden] {
+  display: none !important;
+}
+
+.aerial-play-overlay:hover {
+  background: linear-gradient(to top, rgba(6, 10, 18, 0.78) 0%, rgba(6, 10, 18, 0.35) 60%, rgba(6, 10, 18, 0.2) 100%);
+}
+
+.aerial-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(56, 189, 248, 0.22);
+  transition: transform .2s ease;
+}
+
+.aerial-play-circle svg {
+  margin-left: 3px;
+}
+
+.aerial-play-overlay:hover .aerial-play-circle {
+  transform: scale(1.06);
+}
+
+.aerial-play-caption {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(10, 14, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.aerial-details-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.aerial-cat-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.aerial-shot-title {
+  margin: 16px 0 10px;
+  font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--display);
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+.aerial-shot-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--body-ink);
+  margin: 0 0 20px;
+}
+
+.aerial-specs-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+
+.aerial-specs-list > div {
+  min-width: 0;
+}
+
+.aerial-specs-list dt {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-bottom: 3px;
+}
+
+.aerial-specs-list dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.aerial-nav-controls {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.aerial-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.aerial-step-btn:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+
+.aerial-filmstrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.aerial-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.aerial-thumb-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.aerial-thumb-btn.active,
+.aerial-thumb-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+  background: var(--soft);
+}
+
+.aerial-thumb-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05080f;
+}
+
+.aerial-thumb-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.aerial-thumb-btn:hover .aerial-thumb-media img {
+  transform: scale(1.03);
+}
+
+.aerial-thumb-time {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(10, 14, 23, 0.85);
+  color: #f8fafc;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.aerial-thumb-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 2px;
+  min-width: 0;
+}
+
+.aerial-thumb-meta strong {
+  color: var(--accent);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.aerial-thumb-meta span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="light"] .aerial-thumb-meta strong {
+  color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .aerial-showcase {
+    grid-template-columns: 1fr;
+  }
+  .aerial-filmstrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .aerial-details-panel {
+    padding: 20px;
+  }
+  .aerial-filmstrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .aerial-filmstrip .aerial-thumb-btn:last-child {
+    grid-column: 1 / -1;
+  }
+  .aerial-play-circle {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aerial-thumb-btn,
+  .aerial-thumb-btn:hover,
+  .aerial-thumb-media img,
+  .aerial-thumb-btn:hover .aerial-thumb-media img,
+  .aerial-step-btn:hover,
+  .aerial-play-circle,
+  .aerial-play-overlay:hover .aerial-play-circle {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .aerial-play-overlay,
+  .aerial-nav-controls,
+  .aerial-filmstrip,
+  .aerial-audio-btn {
+    display: none;
+  }
+}

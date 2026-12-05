@@ -1603,4 +1603,234 @@ if (portrait) {
 }
 
 
+/* ----------------------------------------------------
+   Aerial Cinematography & Drone Reel Showcase
+---------------------------------------------------- */
+const aerialShots = [
+  {
+    src: "videos/drone-1.mp4",
+    poster: "videos/poster-1.jpg",
+    counter: "SHOT 01 / 05",
+    specs: "1280×720 · 0:25",
+    cat: "MOUNTAIN & VALLEY REEL",
+    title: "Mountain Ridge & Rice Terraces",
+    desc: "Golden-hour aerial flight climbing past sunlit Antique mountain ridges, terraced rice fields, and morning valley mist.",
+    capture: "4K Source · 720p Web",
+    duration: "0:25",
+    audio: "Edited Score (AAC)",
+    hasAudio: true,
+    focus: "Landscape Reveal"
+  },
+  {
+    src: "videos/drone-2.mp4",
+    poster: "videos/poster-2.jpg",
+    counter: "SHOT 02 / 05",
+    specs: "1280×720 · 0:29",
+    cat: "TWILIGHT COASTAL",
+    title: "Twilight Coastline & Horizon Glow",
+    desc: "Dramatic dusk aerial sequence framing warm twilight clouds and evening reflections over the Antique sea horizon.",
+    capture: "4K Source · 720p Web",
+    duration: "0:29",
+    audio: "Edited Score (AAC)",
+    hasAudio: true,
+    focus: "Twilight Grading"
+  },
+  {
+    src: "videos/drone-3.mp4",
+    poster: "videos/poster-3.jpg",
+    counter: "SHOT 03 / 05",
+    specs: "1280×720 · 0:26",
+    cat: "COASTAL & HORIZON",
+    title: "Coastal Town & Sea Panorama",
+    desc: "High aerial sweep tracing the coastal shoreline, waterfront rooftops, green plains, and mountain skyline in one fluid take.",
+    capture: "4K Source · 720p Web",
+    duration: "0:26",
+    audio: "Edited Score (AAC)",
+    hasAudio: true,
+    focus: "Aerial Panorama"
+  },
+  {
+    src: "videos/drone-4.mp4",
+    poster: "videos/poster-4.jpg",
+    counter: "SHOT 04 / 05",
+    specs: "1280×720 · 0:18",
+    cat: "EVENT COVERAGE",
+    title: "Match Action Orbit",
+    desc: "Low-altitude aerial coverage tracking player movement across a live campus football match.",
+    capture: "4K Source · 720p Web",
+    duration: "0:18",
+    audio: "Visual Only (Muted)",
+    hasAudio: false,
+    focus: "Sports Tracking"
+  },
+  {
+    src: "videos/drone-5.mp4",
+    poster: "videos/poster-5.jpg",
+    counter: "SHOT 05 / 05",
+    specs: "1280×720 · 0:59",
+    cat: "CAMPUS & COAST",
+    title: "Campus Field & Coast Sweep",
+    desc: "Altitude descent sweeping from the Antique coastline breakwaters across campus buildings onto the open athletic pitch.",
+    capture: "4K Source · 720p Web",
+    duration: "0:59",
+    audio: "Visual Only (Muted)",
+    hasAudio: false,
+    focus: "Altitude Transition"
+  }
+];
+
+const aerialSection = $("#aerial");
+const aerialPlayer = $("#aerial-player");
+const aerialPlayOverlay = $("#aerial-play-overlay");
+const aerialAudioBtn = $("#aerial-audio-btn");
+const aerialAudioLabel = $("#aerial-audio-label");
+const aerialPrevBtn = $("#aerial-prev-btn");
+const aerialNextBtn = $("#aerial-next-btn");
+const aerialThumbBtns = $$(".aerial-thumb-btn");
+let aerialActiveIndex = 0;
+
+function syncAerialAudioUi() {
+  if (!aerialAudioBtn || !aerialAudioLabel || !aerialPlayer) return;
+  const shot = aerialShots[aerialActiveIndex];
+  if (!shot || !shot.hasAudio) {
+    aerialPlayer.muted = true;
+    aerialAudioBtn.disabled = true;
+    aerialAudioBtn.setAttribute("aria-pressed", "false");
+    aerialAudioBtn.title = "This clip is visual-only (no audio track)";
+    aerialAudioLabel.textContent = "VISUAL ONLY";
+    return;
+  }
+  aerialAudioBtn.disabled = false;
+  const unmuted = !aerialPlayer.muted;
+  aerialAudioBtn.setAttribute("aria-pressed", String(unmuted));
+  aerialAudioBtn.title = unmuted ? "Mute aerial clip audio" : "Unmute aerial clip audio";
+  aerialAudioLabel.textContent = unmuted ? "AUDIO ON" : "MUTED · UNMUTE";
+}
+
+function selectAerialShot(index, shouldPlay = false) {
+  const safeIndex = ((index % aerialShots.length) + aerialShots.length) % aerialShots.length;
+  aerialActiveIndex = safeIndex;
+  const shot = aerialShots[safeIndex];
+  if (!shot || !aerialPlayer) return;
+
+  const wasPlaying = !aerialPlayer.paused && !aerialPlayer.ended;
+  aerialPlayer.pause();
+  aerialPlayer.src = shot.src;
+  aerialPlayer.poster = shot.poster;
+  aerialPlayer.load();
+
+  const counterEl = $("#aerial-shot-counter");
+  const specsEl = $("#aerial-shot-specs");
+  const catEl = $("#aerial-shot-cat");
+  const titleEl = $("#aerial-shot-title");
+  const descEl = $("#aerial-shot-desc");
+  const capEl = $("#aerial-meta-capture");
+  const durEl = $("#aerial-meta-duration");
+  const audEl = $("#aerial-meta-audio");
+  const focEl = $("#aerial-meta-focus");
+  const overlayCap = $(".aerial-play-caption");
+
+  if (counterEl) counterEl.textContent = shot.counter;
+  if (specsEl) specsEl.textContent = shot.specs;
+  if (catEl) catEl.textContent = shot.cat;
+  if (titleEl) titleEl.textContent = shot.title;
+  if (descEl) descEl.textContent = shot.desc;
+  if (capEl) capEl.textContent = shot.capture;
+  if (durEl) durEl.textContent = shot.duration;
+  if (audEl) audEl.textContent = shot.audio;
+  if (focEl) focEl.textContent = shot.focus;
+  if (overlayCap) overlayCap.textContent = `PLAY DRONE SHOT · ${shot.duration}`;
+  if (aerialPlayOverlay) aerialPlayOverlay.setAttribute("aria-label", `Play ${shot.counter.replace("/", "of")}: ${shot.title}`);
+
+  aerialThumbBtns.forEach((btn, idx) => {
+    const active = idx === safeIndex;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  syncAerialAudioUi();
+
+  if (shouldPlay || wasPlaying) {
+    if (aerialPlayOverlay) aerialPlayOverlay.hidden = true;
+    aerialPlayer.play().catch(() => {
+      if (aerialPlayOverlay) aerialPlayOverlay.hidden = false;
+    });
+  } else if (aerialPlayOverlay) {
+    aerialPlayOverlay.hidden = false;
+  }
+}
+
+if (aerialPlayer) {
+  if (aerialPlayOverlay) {
+    aerialPlayOverlay.addEventListener("click", () => {
+      aerialPlayOverlay.hidden = true;
+      aerialPlayer.play().catch(() => {
+        aerialPlayOverlay.hidden = false;
+      });
+      playSound("click");
+    });
+  }
+
+  aerialPlayer.addEventListener("play", () => {
+    if (aerialPlayOverlay) aerialPlayOverlay.hidden = true;
+  });
+
+  aerialPlayer.addEventListener("ended", () => {
+    if (aerialPlayOverlay) aerialPlayOverlay.hidden = false;
+  });
+
+  aerialPlayer.addEventListener("volumechange", syncAerialAudioUi);
+
+  if (aerialAudioBtn) {
+    aerialAudioBtn.addEventListener("click", () => {
+      const shot = aerialShots[aerialActiveIndex];
+      if (!shot || !shot.hasAudio) return;
+      aerialPlayer.muted = !aerialPlayer.muted;
+      syncAerialAudioUi();
+      playSound("click");
+    });
+  }
+
+  aerialThumbBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      const shotIdx = Number.isInteger(Number(btn.dataset.shot)) ? Number(btn.dataset.shot) : idx;
+      selectAerialShot(shotIdx, true);
+      playSound("click");
+    });
+  });
+
+  if (aerialPrevBtn) {
+    aerialPrevBtn.addEventListener("click", () => {
+      selectAerialShot(aerialActiveIndex - 1, !aerialPlayer.paused);
+      playSound("click");
+    });
+  }
+
+  if (aerialNextBtn) {
+    aerialNextBtn.addEventListener("click", () => {
+      selectAerialShot(aerialActiveIndex + 1, !aerialPlayer.paused);
+      playSound("click");
+    });
+  }
+
+  if ("IntersectionObserver" in window && aerialSection) {
+    const aerialObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting && !aerialPlayer.paused) {
+          aerialPlayer.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    aerialObserver.observe(aerialSection);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !aerialPlayer.paused) {
+      aerialPlayer.pause();
+    }
+  });
+
+  syncAerialAudioUi();
+}
+
 document.documentElement.classList.add("js-ready");

@@ -37,11 +37,12 @@
     updateHeaderOffset();
     window.addEventListener('resize', updateHeaderOffset, { passive: true });
 
-    // 1. Restrained Section Reveals (Hero → About → Skills → Projects → Contact)
+    // 1. Restrained Section Reveals (Hero → About → Skills → Projects → Aerial → Contact)
     const sections = [
       { id: '#about', title: '#about-title', copy: '.about-copy', aside: '.about-sidebar' },
       { id: '#skills', title: '#skills-title', cards: '.skill-domain-card', toolkit: '.toolkit-interactive' },
       { id: '#work', title: '#work-title', filter: '.work-filter-bar', tabs: '.project-tabs', panel: '.project-panel:not([hidden])' },
+      { id: '#aerial', title: '#aerial-title' },
       { id: '#contact', title: '#contact-title', actions: '.contact-actions' }
     ];
 
