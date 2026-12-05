@@ -987,7 +987,7 @@ if (pnpBtnMessenger) {
 /* --- WE GOT YOU Simulator --- */
 let wgyDispatching = false;
 let wgyCurrentIssue = "tire";
-const wgyIssueBtns = $(".wgy-issue-btn");
+const wgyIssueBtns = $$(".wgy-issue-btn");
 const wgyLocationSelect = $("#wgy-location-select");
 const wgyBtnDispatch = $("#wgy-btn-dispatch");
 const wgySteps = [$("#wgy-step-1"), $("#wgy-step-2"), $("#wgy-step-3")];
@@ -1777,6 +1777,11 @@ if (aerialPlayer) {
 
   aerialPlayer.addEventListener("ended", () => {
     if (aerialPlayOverlay) aerialPlayOverlay.hidden = false;
+  });
+
+  aerialPlayer.addEventListener("error", () => {
+    if (aerialPlayOverlay) aerialPlayOverlay.hidden = false;
+    notify("Could not load video clip. Check connection and retry.");
   });
 
   aerialPlayer.addEventListener("volumechange", syncAerialAudioUi);
