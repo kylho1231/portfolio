@@ -51,7 +51,7 @@
       if (!sectionEl) return;
 
       const titleEl = secConfig.title ? sectionEl.querySelector(secConfig.title) : null;
-      if (titleEl) {
+      if (titleEl && titleEl.getBoundingClientRect().top > window.innerHeight * 0.9) {
         gsap.fromTo(titleEl, 
           { opacity: 0.15, y: 22 },
           {
@@ -68,10 +68,10 @@
         );
       }
 
-      // Staggered domain cards in Skills
+      // Staggered domain cards in Skills (skip fade if already visible above the fold)
       if (secConfig.cards) {
         const cards = sectionEl.querySelectorAll(secConfig.cards);
-        if (cards.length > 0) {
+        if (cards.length > 0 && cards[0].getBoundingClientRect().top > window.innerHeight * 0.92) {
           gsap.fromTo(cards,
             { opacity: 0.2, y: 20 },
             {
@@ -93,7 +93,7 @@
       // Subtle entrance for project showcase
       if (secConfig.tabs) {
         const tabsEl = sectionEl.querySelector(secConfig.tabs);
-        if (tabsEl) {
+        if (tabsEl && tabsEl.getBoundingClientRect().top > window.innerHeight * 0.92) {
           gsap.fromTo(tabsEl,
             { opacity: 0.3, y: 16 },
             {

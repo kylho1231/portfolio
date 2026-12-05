@@ -49,7 +49,7 @@ ul { padding: 0; list-style: none; }
 .brand-mark > span, .footer-brand > span { color: var(--accent); }
 .brand-name { font-weight: 600; font-size: 13px; line-height: 1.5; }
 .brand-subtitle { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
-.nav-links { display: flex; gap: 30px; align-items: center; font-size: 13px; }
+.nav-links { display: flex; gap: clamp(14px, 1.8vw, 24px); align-items: center; font-size: 13px; }
 .nav-links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--body-ink); transition: color .2s; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--accent); }
 .nav-contact { border-bottom: 1px solid var(--line); }
@@ -1208,5 +1208,186 @@ dialog::backdrop { background: #07110cd4; backdrop-filter: blur(8px); }
   .aerial-filmstrip,
   .aerial-audio-btn {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   Multi-Page Architecture: Home Directory & Page Stepper
+   ========================================================================== */
+.page-main > .section {
+  padding-top: clamp(36px, 4.5vw, 62px);
+  padding-bottom: clamp(52px, 5.5vw, 80px);
+}
+
+.home-directory {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding-block: clamp(32px, 4vw, 48px);
+}
+
+.home-directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.home-directory-title {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin: 0;
+}
+
+.home-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  min-height: 108px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.home-page-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.home-page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.home-page-card strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+
+.home-page-card small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+[data-theme="light"] .home-page-top {
+  color: var(--ink);
+}
+
+.page-stepper {
+  border-top: 1px solid var(--line);
+  padding-block: 28px 34px;
+  background: var(--paper);
+}
+
+.page-stepper-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.page-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+.page-step-link:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  transform: translateY(-1px);
+}
+
+.page-step-link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.page-step-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.page-step-meta span {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+.page-step-meta strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.page-step-arrow {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+[data-theme="light"] .page-step-arrow {
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .home-pages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-pages-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .home-page-card {
+    min-height: auto;
+    padding: 14px;
+  }
+  .page-stepper-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page-step-link,
+  .page-step-link--next {
+    margin-left: 0;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page-card,
+  .home-page-card:hover,
+  .page-step-link,
+  .page-step-link:hover {
+    transform: none !important;
+    transition: none !important;
   }
 }

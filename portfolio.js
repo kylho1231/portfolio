@@ -92,9 +92,11 @@ try { chosenTheme = localStorage.getItem("portfolio-theme"); } catch {}
 function setTheme(theme, persist = false) {
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeButton.setAttribute("aria-pressed", String(dark));
-  themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
-  themeButton.title = `Switch to ${dark ? "light" : "dark"} mode`;
+  if (themeButton) {
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+    themeButton.title = `Switch to ${dark ? "light" : "dark"} mode`;
+  }
   const metaTheme = $("meta[name='theme-color']");
   if (metaTheme) metaTheme.content = dark ? "#0a0e17" : "#f8fafc";
   window.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
@@ -106,7 +108,9 @@ function setTheme(theme, persist = false) {
   }
 }
 setTheme(["light", "dark"].includes(chosenTheme) ? chosenTheme : "dark");
-themeButton.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
+if (themeButton) {
+  themeButton.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
+}
 
 const accentButtons = $$("[data-accent]").filter(element => element.matches("button"));
 const accents = ["sky", "indigo", "coral"];
@@ -194,23 +198,26 @@ if (labCopyBtn) {
 const menuButton = $(".menu-toggle");
 const navigation = $("#primary-links");
 function setMenu(open) {
+  if (!menuButton || !navigation) return;
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   navigation.classList.toggle("is-open", open);
 }
-menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
-navigation.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
-document.addEventListener("click", event => { if (!event.target.closest(".site-header")) setMenu(false); });
-window.matchMedia("(max-width: 600px)").addEventListener("change", () => setMenu(false));
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { setMenu(false); menuButton.focus(); }
-});
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", event => { if (!event.target.closest(".site-header")) setMenu(false); });
+  window.matchMedia("(max-width: 600px)").addEventListener("change", () => setMenu(false));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { setMenu(false); menuButton.focus(); }
+  });
+}
 
 /* ----------------------------------------------------
    Project Tabs, Filters & Pagination
 ---------------------------------------------------- */
 const projectTabs = $$("[data-project]");
-function selectProject(id, focus = false) {
+function selectProject(id, focus = false, silent = false) {
   if (!projectTabs.some(tab => tab.dataset.project === id)) return;
   projectTabs.forEach(tab => {
     const active = tab.dataset.project === id;
@@ -226,8 +233,10 @@ function selectProject(id, focus = false) {
     posElem.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(projectTabs.length).padStart(2, "0")}`;
     posElem.setAttribute("aria-label", `Project ${currentIndex + 1} of ${projectTabs.length}: ${$("strong", projectTabs[currentIndex]).textContent}`);
   }
-  playSound("click");
-  scheduleScrollUpdate();
+  if (!silent) {
+    playSound("click");
+    scheduleScrollUpdate();
+  }
 }
 
 projectTabs.forEach((tab, index) => {
@@ -1242,7 +1251,8 @@ function openProject(id) {
 $$("[data-open-project]").forEach(button => button.addEventListener("click", () => openProject(button.dataset.openProject)));
 $$(".dialog-close").forEach(button => button.addEventListener("click", () => {
   playSound("click");
-  projectDialog.close();
+  const dlg = button.closest("dialog") || projectDialog;
+  if (dlg && dlg.open) dlg.close();
 }));
 
 $$("dialog").forEach(dialog => dialog.addEventListener("click", event => {
@@ -1355,9 +1365,13 @@ skillItems.forEach(item => {
         skillInsightLink.hidden = false;
         skillInsightLink.textContent = `Jump to ${projects[story.project].title.split("—")[0]} →`;
         skillInsightLink.onclick = () => {
-          selectProject(story.project);
-          const workSection = $("#work");
-          if (workSection) workSection.scrollIntoView({ behavior: "smooth" });
+          if (projectTabs.length) {
+            selectProject(story.project);
+            const workSection = $("#work");
+            if (workSection) workSection.scrollIntoView({ behavior: "smooth" });
+          } else {
+            window.location.href = `projects.html?project=${encodeURIComponent(story.project)}`;
+          }
         };
       }
     }
@@ -1457,29 +1471,42 @@ const commandDialog = $(".command-dialog");
 const commandSearch = $("#command-search");
 const commandButtons = $$("[data-command]");
 
+const pageRoutes = {
+  home: "index.html",
+  top: "index.html",
+  about: "about.html",
+  skills: "skills.html",
+  work: "projects.html",
+  aerial: "aerial.html",
+  contact: "contact.html"
+};
+
 function openCommands() {
-  if (projectDialog.open || commandDialog.open) return;
-  commandSearch.value = "";
+  if (!commandDialog || projectDialog?.open || commandDialog.open) return;
+  if (commandSearch) commandSearch.value = "";
   commandButtons.forEach(button => { button.hidden = false; });
-  $(".command-empty").hidden = true;
+  const emptyMsg = $(".command-empty");
+  if (emptyMsg) emptyMsg.hidden = true;
   updateCommandStatus();
   playSound("switch");
   commandDialog.showModal();
-  commandSearch.focus();
+  if (commandSearch) commandSearch.focus();
 }
 
-$$(".command-trigger").forEach(button => button.addEventListener("click", openCommands));
-$(".command-close").addEventListener("click", () => {
-  playSound("click");
-  commandDialog.close();
-});
+if (commandDialog) {
+  $$(".command-trigger").forEach(button => button.addEventListener("click", openCommands));
+  $(".command-close")?.addEventListener("click", () => {
+    playSound("click");
+    commandDialog.close();
+  });
 
-document.addEventListener("keydown", event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    if (commandDialog.open) commandDialog.close(); else openCommands();
-  }
-});
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (commandDialog.open) commandDialog.close(); else openCommands();
+    }
+  });
+}
 
 function updateCommandStatus() {
   const status = $("#command-status");
@@ -1488,40 +1515,56 @@ function updateCommandStatus() {
   status.textContent = count ? `${count} ${count === 1 ? "action" : "actions"} available. Use the arrow keys to browse.` : "No matching actions. Try another search.";
 }
 
-commandSearch.addEventListener("input", () => {
-  const query = commandSearch.value.toLowerCase().trim();
-  commandButtons.forEach(button => { button.hidden = !button.textContent.toLowerCase().includes(query); });
-  $(".command-empty").hidden = commandButtons.some(button => !button.hidden);
-  updateCommandStatus();
-});
+if (commandSearch) {
+  commandSearch.addEventListener("input", () => {
+    const query = commandSearch.value.toLowerCase().trim();
+    commandButtons.forEach(button => { button.hidden = !button.textContent.toLowerCase().includes(query); });
+    const emptyMsg = $(".command-empty");
+    if (emptyMsg) emptyMsg.hidden = commandButtons.some(button => !button.hidden);
+    updateCommandStatus();
+  });
+}
 
-commandDialog.addEventListener("keydown", event => {
-  const visible = commandButtons.filter(button => !button.hidden);
-  if (!visible.length) return;
-  if (event.key === "Enter" && document.activeElement === commandSearch) { event.preventDefault(); visible[0].click(); return; }
-  if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
-  event.preventDefault();
-  const current = visible.indexOf(document.activeElement);
-  const next = current === -1 ? (event.key === "ArrowDown" ? 0 : visible.length - 1) : (current + (event.key === "ArrowDown" ? 1 : -1) + visible.length) % visible.length;
-  visible[next].focus();
-});
+if (commandDialog) {
+  commandDialog.addEventListener("keydown", event => {
+    const visible = commandButtons.filter(button => !button.hidden);
+    if (!visible.length) return;
+    if (event.key === "Enter" && document.activeElement === commandSearch) { event.preventDefault(); visible[0].click(); return; }
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    const current = visible.indexOf(document.activeElement);
+    const next = current === -1 ? (event.key === "ArrowDown" ? 0 : visible.length - 1) : (current + (event.key === "ArrowDown" ? 1 : -1) + visible.length) % visible.length;
+    visible[next].focus();
+  });
+}
 
 commandButtons.forEach(button => button.addEventListener("click", () => {
   const action = button.dataset.command;
-  commandDialog.close();
-  if (action === "theme") { themeButton.click(); return; }
-  if (action === "sound") { if (soundButton) soundButton.click(); return; }
+  if (commandDialog) commandDialog.close();
+  if (action === "theme") { themeButton?.click(); return; }
+  if (action === "sound") { soundButton?.click(); return; }
   if (action === "random-accent") { randomAccent(); return; }
   if (action === "copy") { copyPortfolio(); return; }
-  if (action === "github") { window.open("https://github.com/kylho1231", "_blank"); return; }
-  
+  if (action === "github") { window.open("https://github.com/kylho1231", "_blank", "noopener,noreferrer"); return; }
+
   const section = projects[action] ? "work" : action;
-  if (projects[action]) selectProject(action);
-  window.location.hash = section;
   const target = projects[action] ? $(`#tab-${action}`) : $(`#${section}`);
-  if (!target) return;
-  if (!projects[action]) target.setAttribute("tabindex", "-1");
-  target.focus({ preventScroll: true });
+  if (target) {
+    if (projects[action]) selectProject(action);
+    window.location.hash = section;
+    if (!projects[action]) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    return;
+  }
+
+  if (projects[action]) {
+    window.location.href = `projects.html?project=${encodeURIComponent(action)}`;
+    return;
+  }
+
+  if (pageRoutes[section]) {
+    window.location.href = pageRoutes[section];
+  }
 }));
 
 if (!/Mac|iPhone|iPad/.test(navigator.platform)) $$("kbd").forEach(key => { key.textContent = "Ctrl K"; });
@@ -1554,6 +1597,7 @@ function updateScroll() {
   if (scrollBar) scrollBar.style.transform = `scaleX(${progress})`;
   const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .35).at(-1);
   $$(".nav-links a").forEach(link => {
+    if (link.getAttribute("aria-current") === "page") return;
     if (current && link.hash === `#${current.id}`) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
   });
 }
@@ -1566,6 +1610,14 @@ window.addEventListener("load", scheduleScrollUpdate);
 if ("ResizeObserver" in window) new ResizeObserver(scheduleScrollUpdate).observe(document.body);
 updateScroll();
 selectLabMode("build");
+
+if (projectTabs.length) {
+  const params = new URLSearchParams(window.location.search);
+  const deepLinkedProject = params.get("project") || (window.location.hash ? window.location.hash.slice(1) : "");
+  if (deepLinkedProject && projectTabs.some(tab => tab.dataset.project === deepLinkedProject)) {
+    selectProject(deepLinkedProject, false, true);
+  }
+}
 
 /* ----------------------------------------------------
    Intersection Observer Reveals
