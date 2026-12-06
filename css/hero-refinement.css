@@ -102,37 +102,7 @@
   gap: 4px;
 }
 
-/* Clean UI Highlight Strip (shadcn/Radix style badges — zero image clutter) */
-.hero-status-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  align-items: center;
-  margin-top: 26px;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 9999px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
-}
-
-.status-pill:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
+/* Status dot used in the portrait card header */
 .status-indicator-dot {
   width: 7px;
   height: 7px;
@@ -146,12 +116,6 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.6; transform: scale(0.9); }
-}
-
-.status-pill-spark {
-  color: var(--accent);
-  font-size: 12px;
-  line-height: 1;
 }
 
 /* ==========================================================================
@@ -328,12 +292,10 @@
   .hero .hero-intro { font-size: 14px; }
   .hero .hero-actions { gap: 9px; margin-top: 20px; }
   .hero .hero-actions .button { padding: 11px 16px; min-height: 44px; font-size: 11px; }
-  .hero-status-strip { margin-top: 18px; gap: 6px; }
-  .status-pill { padding: 5px 9px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-status-strip {
+  .status-indicator-dot {
     animation: none !important;
   }
   .hero-portrait-card,
