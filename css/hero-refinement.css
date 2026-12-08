@@ -240,12 +240,13 @@
 }
 
 .caption-role {
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--muted);
   letter-spacing: 0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .caption-brand {
@@ -314,6 +315,7 @@ section[id],
 #skills,
 #work,
 #aerial,
+#certificates,
 #contact {
   scroll-margin-top: calc(var(--site-header-height, 72px) + 20px);
 }
@@ -330,6 +332,7 @@ section[id],
   }
   .profile-summary-grid article:nth-child(2n+1) {
     border-left: 0;
+    padding-left: 0;
   }
 }
 

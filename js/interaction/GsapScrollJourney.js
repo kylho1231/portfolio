@@ -43,6 +43,7 @@
       { id: '#skills', title: '#skills-title', cards: '.skill-domain-card', toolkit: '.toolkit-interactive' },
       { id: '#work', title: '#work-title', filter: '.work-filter-bar', tabs: '.project-tabs', panel: '.project-panel:not([hidden])' },
       { id: '#aerial', title: '#aerial-title' },
+      { id: '#certificates', title: '#certificates-title' },
       { id: '#contact', title: '#contact-title', actions: '.contact-actions' }
     ];
 
