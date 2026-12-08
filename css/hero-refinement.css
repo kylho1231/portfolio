@@ -341,3 +341,46 @@ section[id],
     border-left: 0 !important;
   }
 }
+
+/* ==========================================================================
+   Legibility floor for site labels
+   Mono labels were 7–10px at some breakpoints. Keep site text at 11px or
+   larger. The project simulators are miniature app mockups and keep their
+   own sizes on purpose.
+   ========================================================================== */
+.brand-subtitle,
+.hero .hero-topline,
+.hero .hero-topline .mono,
+.hero .hero-copy > .eyebrow,
+.section-topline .eyebrow,
+.section-count,
+.portrait-header,
+.portrait-indicator,
+.caption-role,
+.home-page-top,
+.page-step-meta span,
+.site-footer p > span,
+.education-year,
+.domain-label,
+.domain-proof,
+.skill-insight-badge,
+.quick-inquiry-box > .mono,
+.project-label,
+.project-platform,
+.project-pagination .mono,
+.visual-label,
+.visual-note,
+.aerial-badge,
+.aerial-spec-chip,
+.aerial-audio-btn,
+.aerial-play-caption,
+.aerial-cat-chip,
+.aerial-specs-list dt,
+.aerial-thumb-time,
+.aerial-thumb-meta strong {
+  font-size: 11px;
+}
+
+.site-footer p {
+  font-size: 12px;
+}
