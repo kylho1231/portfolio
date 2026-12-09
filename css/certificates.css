@@ -95,7 +95,7 @@
   background:
     radial-gradient(ellipse 65% 55% at 50% 42%, rgba(56, 189, 248, 0.11), transparent 72%),
     var(--surface);
-  padding: 22px 20px 26px;
+  padding: 26px 20px;
   overflow: hidden;
 }
 
@@ -103,56 +103,6 @@
   background:
     radial-gradient(ellipse 65% 55% at 50% 42%, rgba(2, 132, 199, 0.08), transparent 72%),
     var(--surface);
-}
-
-.cert-stage-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  margin-bottom: 12px;
-  padding-inline: 6px;
-}
-
-.cert-stage-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-.cert-stage-hint svg {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.cert-motion-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.05em;
-  color: var(--body-ink);
-}
-
-.cert-motion-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-}
-
-.cert-stage-shell[data-paused="true"] .cert-motion-dot {
-  background: var(--muted);
-  box-shadow: none;
 }
 
 .cert-stage {
@@ -508,8 +458,7 @@
 }
 
 [data-theme="light"] .cert-filter-btn,
-[data-theme="light"] .cert-ctrl-btn,
-[data-theme="light"] .cert-motion-pill {
+[data-theme="light"] .cert-ctrl-btn {
   background: #ffffff;
   color: #334155;
   border-color: #cbd5e1;
@@ -763,7 +712,7 @@
 
 @media (max-width: 600px) {
   .cert-stage-shell {
-    padding: 16px 12px 20px;
+    padding: 20px 12px;
   }
   .cert-stage {
     height: 428px;

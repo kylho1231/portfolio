@@ -13,7 +13,6 @@
   const grid = document.getElementById("cert-grid");
   const dotsWrap = document.getElementById("cert-dots");
   const counterEl = document.getElementById("cert-counter");
-  const motionLabelEl = document.getElementById("cert-motion-label");
   const liveStatusEl = document.getElementById("cert-live-status");
 
   if (!stageShell || !stage || !track) return;
@@ -349,16 +348,6 @@
     }
     if (pauseLabelEl) {
       pauseLabelEl.textContent = paused ? "Resume" : "Pause";
-    }
-
-    if (motionLabelEl) {
-      if (paused) {
-        motionLabelEl.textContent = "PAUSED · MANUAL SWIPE";
-      } else if (state.isHovering || state.isDragging || state.isFocusedWithin) {
-        motionLabelEl.textContent = "HOLDING · INTERACTING";
-      } else {
-        motionLabelEl.textContent = "AUTO-ROTATING";
-      }
     }
   }
 
