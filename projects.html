@@ -186,6 +186,29 @@
       margin: 0 0 28px;
       padding: clamp(20px, 4vw, 38px);
     }
+    .capstone-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+      align-items: center;
+      gap: clamp(20px, 3.5vw, 50px);
+    }
+    .capstone-copy { min-width: 0; }
+    .capstone-preview { min-width: 0; margin: 0; }
+    .capstone-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .capstone-preview figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 900px) {
+      .capstone-feature { grid-template-columns: minmax(0, 1fr); }
+    }
     .capstone-feature h3 {
       font: 500 clamp(23px, 3vw, 38px)/1.16 var(--display);
       letter-spacing: -.035em;
@@ -193,13 +216,13 @@
       max-inline-size: 38ch;
       overflow-wrap: anywhere;
     }
-    .capstone-feature > p:not(.project-name) {
+    .capstone-copy > p:not(.project-name) {
       color: var(--body-ink);
       line-height: 1.65;
       margin-block: 0 8px;
       max-inline-size: 74ch;
     }
-    .capstone-feature > p:last-child { margin-block-end: 0; }
+    .capstone-copy > p:last-child { margin-block-end: 0; }
   </style>
 </head>
 <body>
@@ -239,14 +262,20 @@
       <div class="section-heading" data-reveal><h2 id="work-title">Selected projects.<br><em>Practical outcomes.</em></h2></div>
 
       <article class="capstone-feature" id="bfp-gis-capstone" aria-labelledby="bfp-gis-title">
-        <div class="project-label"><span class="mini-dot" aria-hidden="true"></span> ACADEMIC CAPSTONE · IN PROGRESS</div>
-        <h3 id="bfp-gis-title">GIS-Based Provincial Inter-Municipal Fire Response and Decision Support System</h3>
-        <p class="project-name">Capstone Assistant Leader · Bureau of Fire Protection, Antique</p>
-        <p>Our team is developing a GIS-based system to help fire stations coordinate across municipalities in Antique and support decisions during emergency response.</p>
-        <p><strong>My role:</strong> I co-led the capstone team’s design and development, focusing on station coordination and emergency decision-support workflows.</p>
-        <div class="project-actions-group">
-          <a class="button button-primary" href="https://www.alabfireresponse.dev/">View ALAB Fire Response</a>
+        <div class="capstone-copy">
+          <div class="project-label"><span class="mini-dot" aria-hidden="true"></span> ACADEMIC CAPSTONE · IN PROGRESS</div>
+          <h3 id="bfp-gis-title">GIS-Based Provincial Inter-Municipal Fire Response and Decision Support System</h3>
+          <p class="project-name">Capstone Assistant Leader · Bureau of Fire Protection, Antique</p>
+          <p>Our team is developing a GIS-based system to help fire stations coordinate across municipalities in Antique and support decisions during emergency response.</p>
+          <p><strong>My role:</strong> I co-led the capstone team’s design and development, focusing on station coordination and emergency decision-support workflows.</p>
+          <div class="project-actions-group">
+            <a class="button button-primary" href="https://www.alabfireresponse.dev/">View ALAB Fire Response</a>
+          </div>
         </div>
+        <figure class="capstone-preview">
+          <img src="picture/alab-fire-response-preview.png" width="1898" height="1032" loading="lazy" decoding="async" alt="ALAB Fire Response homepage with the resident reporting app and GIS map previews.">
+          <figcaption>ALAB Fire Response homepage</figcaption>
+        </figure>
       </article>
 
       <!-- Quick Category Filter Bar -->
