@@ -178,6 +178,29 @@
   <link rel="stylesheet" href="portfolio.css?v=20261209">
   <link rel="stylesheet" href="css/hero-refinement.css?v=20261209">
   <script src="portfolio.js?v=20261209" defer></script>
+  <style>
+    .capstone-feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--accent);
+      margin: 0 0 28px;
+      padding: clamp(20px, 4vw, 38px);
+    }
+    .capstone-feature h3 {
+      font: 500 clamp(23px, 3vw, 38px)/1.16 var(--display);
+      letter-spacing: -.035em;
+      margin-block: 16px 10px;
+      max-inline-size: 38ch;
+      overflow-wrap: anywhere;
+    }
+    .capstone-feature > p:not(.project-name) {
+      color: var(--body-ink);
+      line-height: 1.65;
+      margin-block: 0 8px;
+      max-inline-size: 74ch;
+    }
+    .capstone-feature > p:last-child { margin-block-end: 0; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -214,6 +237,17 @@
     <section class="work section" id="work" aria-labelledby="work-title"><div class="container">
       <div class="section-topline"><p class="eyebrow"><span>03 /</span> SELECTED WORK</p></div>
       <div class="section-heading" data-reveal><h2 id="work-title">Selected projects.<br><em>Practical outcomes.</em></h2></div>
+
+      <article class="capstone-feature" id="bfp-gis-capstone" aria-labelledby="bfp-gis-title">
+        <div class="project-label"><span class="mini-dot" aria-hidden="true"></span> ACADEMIC CAPSTONE · IN PROGRESS</div>
+        <h3 id="bfp-gis-title">GIS-Based Provincial Inter-Municipal Fire Response and Decision Support System</h3>
+        <p class="project-name">Capstone Assistant Leader · Bureau of Fire Protection, Antique</p>
+        <p>Our team is developing a GIS-based system to help fire stations coordinate across municipalities in Antique and support decisions during emergency response.</p>
+        <p><strong>My role:</strong> I co-led the capstone team’s design and development, focusing on station coordination and emergency decision-support workflows.</p>
+        <div class="project-actions-group">
+          <a class="button button-primary" href="https://www.alabfireresponse.dev/">View ALAB Fire Response</a>
+        </div>
+      </article>
 
       <!-- Quick Category Filter Bar -->
       <div class="work-filter-bar">
