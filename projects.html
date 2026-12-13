@@ -89,9 +89,9 @@
             "position": 2,
             "name": "San Jose TODA",
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Android",
+            "operatingSystem": "Android, Web browser",
             "url": "https://kylho1231.github.io/TODA/",
-            "description": "Native Android mobile app for municipal tricycle fare calculation, route tariffs, and discount enforcement under municipal ordinance."
+            "description": "Third-year Kotlin Android project expanded into a web fare guide and GIS trip planner for San Jose de Buenavista."
           },
           {
             "@type": "SoftwareApplication",
@@ -224,6 +224,12 @@
     }
     .capstone-copy > p:last-child { margin-block-end: 0; }
   </style>
+  <style>
+    .project-visual.toda-web-visual { display: grid; place-items: center; padding: clamp(16px, 4vw, 36px); background: #eaf3ff; }
+    .toda-web-preview { margin: 0; width: 100%; max-width: 740px; min-width: 0; }
+    .toda-web-preview img { display: block; width: 100%; height: auto; border: 1px solid #8caed4; border-radius: 10px; }
+    .toda-web-preview figcaption { color: #204574; font-size: 13px; padding-top: 10px; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -292,7 +298,7 @@
       <!-- 7 Project Tabs -->
       <div class="project-tabs" role="tablist" aria-label="Explore selected projects">
         <button class="project-tab" id="tab-aquaflow" type="button" role="tab" aria-selected="true" aria-controls="panel-aquaflow" data-project="aquaflow" data-category="pwa"><span class="tab-number">01</span><span><strong>AquaFlow</strong><small>Water Refill · PWA &amp; Vercel</small></span><span class="tab-badge">LIVE</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-        <button class="project-tab" id="tab-toda" type="button" role="tab" aria-selected="false" aria-controls="panel-toda" tabindex="-1" data-project="toda" data-category="android civic"><span class="tab-number">02</span><span><strong>San Jose TODA</strong><small>Municipal Guide · Android</small></span><span class="tab-badge">LIVE</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+        <button class="project-tab" id="tab-toda" type="button" role="tab" aria-selected="false" aria-controls="panel-toda" tabindex="-1" data-project="toda" data-category="android civic"><span class="tab-number">02</span><span><strong>San Jose TODA</strong><small>Android Project · Web App</small></span><span class="tab-badge">LIVE</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
         <button class="project-tab" id="tab-scholarship" type="button" role="tab" aria-selected="false" aria-controls="panel-scholarship" tabindex="-1" data-project="scholarship" data-category="pwa civic"><span class="tab-number">03</span><span><strong>SAC ISPSO</strong><small>ScholarLink · Next.js 14</small></span><span class="tab-badge">LIVE</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
         <button class="project-tab" id="tab-motorelease" type="button" role="tab" aria-selected="false" aria-controls="panel-motorelease" tabindex="-1" data-project="motorelease" data-category="pwa"><span class="tab-number">04</span><span><strong>MotoRelease</strong><small>Yamaha OR/CR · Laravel</small></span><span class="tab-badge">LIVE</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
         <button class="project-tab" id="tab-ecocollect" type="button" role="tab" aria-selected="false" aria-controls="panel-ecocollect" tabindex="-1" data-project="ecocollect" data-category="android civic"><span class="tab-number">05</span><span><strong>EcoCollect SJ</strong><small>Solid Waste · Android/Web</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
@@ -396,81 +402,31 @@
       <!-- Panel 2: San Jose TODA Fare Calculator (Kotlin Android) -->
       <article class="project-panel" id="panel-toda" role="tabpanel" aria-labelledby="tab-toda" tabindex="0" hidden>
         <div class="project-copy">
-          <div class="project-label"><span class="mini-dot"></span> MUNICIPAL MOBILITY · KOTLIN ANDROID APP</div>
-          <h3>Fair fares for every ride,<br>backed by ordinance.</h3>
-          <p class="project-name">San Jose TODA — Municipal Fare Calculator &amp; Matrix</p>
-          <p>An Android native mobile app engineered for commuters and tricycle operators in San Jose de Buenavista, Antique. Built around Municipal Ordinances MO 2022-18 &amp; 2024-01, featuring real-time regulated fare calculations, 20% discount automation (students, seniors, PWDs), route matrices, and direct overcharge reporting hotlines for the Traffic Management Office (TMO) and PNP.</p>
+          <div class="project-label"><span class="mini-dot"></span> THIRD-YEAR ANDROID PROJECT · NOW ON WEB</div>
+          <h3>Plan a tricycle trip<br>before you ride.</h3>
+          <p class="project-name">San Jose TODA — Tricycle Fare Guide</p>
+          <p>I built San Jose TODA as a third-year Android class project at St. Anthony’s College. I later redesigned it as a blue-and-white web app with a fare calculator, searchable routes and a GIS trip planner. Riders can place pickup and drop-off pins and show a local trip summary to a driver. The web app doesn’t dispatch rides or track commuters.</p>
           <ul class="tags" aria-label="Project technologies">
             <li>Kotlin</li>
             <li>Android Studio</li>
-            <li>Material Design 3</li>
-            <li>ViewBinding</li>
-            <li>Municipal Ordinance MO 2022-18</li>
-            <li>RecyclerView</li>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>Leaflet</li>
+            <li>OpenStreetMap</li>
           </ul>
           <div class="project-actions-group">
-            <a class="button button-primary" href="https://kylho1231.github.io/TODA/" target="_blank" rel="noopener noreferrer">Launch Live App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="button button-primary" href="https://kylho1231.github.io/TODA/" target="_blank" rel="noopener noreferrer">Open Web App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
             <a class="button button-secondary" href="https://github.com/kylho1231/TODA" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub Repo <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/kylho1231/TODA/releases/latest" target="_blank" rel="noopener noreferrer">Download APK <span aria-hidden="true">↓</span></a>
-            <button class="text-link project-open" type="button" data-open-project="toda">App architecture &amp; logic <span aria-hidden="true">↗</span></button>
+            <a class="button button-secondary" href="https://github.com/kylho1231/TODA/releases/latest" target="_blank" rel="noopener noreferrer">Android APK <span aria-hidden="true">↓</span></a>
+            <button class="text-link project-open" type="button" data-open-project="toda">Android architecture <span aria-hidden="true">↗</span></button>
           </div>
-          <span class="project-platform mono">02 — KOTLIN ANDROID APPLICATION (API 37)</span>
+          <span class="project-platform mono">02 — ORIGINAL ANDROID PROJECT + WEB TRIP PLANNER</span>
         </div>
-        <div class="project-visual visual-toda">
-          <span class="visual-label mono">INTERACTIVE FARE CALCULATOR</span>
-          <div class="map-grid" aria-hidden="true"><svg viewBox="0 0 540 420"><path d="M-20 310 130 310 130 210 310 210 310 90 560 90"/><path class="map-route" d="M80 330 180 330 180 165 350 165 350 70"/><circle cx="80" cy="330" r="8"/><circle cx="350" cy="70" r="8"/></svg></div>
-          <div class="phone-demo">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-header">
-              <img src="picture/toda-logo.webp" alt="TODA logo">
-              <div>
-                <strong style="color: #1e3523;">San Jose TODA</strong>
-                <small style="display: block; font-size: 10px; color: #435b49;">Official Fare Calculator</small>
-              </div>
-              <span class="ordinance-badge">MO 2022-18</span>
-            </div>
-            <div class="phone-body">
-              <label for="toda-route-select">Select Regulated Route:</label>
-              <select id="toda-route-select" class="toda-select">
-                <option value="funda" data-km="2.5" data-reg="15" data-disc="12">Poblacion → Funda-Dalipe (2.5 km)</option>
-                <option value="sanangel" data-km="1.8" data-reg="15" data-disc="12">Poblacion → San Angel (1.8 km)</option>
-                <option value="badiang" data-km="3.2" data-reg="20" data-disc="16">Poblacion → Badiang (3.2 km)</option>
-                <option value="madrangca" data-km="4.0" data-reg="25" data-disc="20">Poblacion → Madrangca (4.0 km)</option>
-                <option value="maybato" data-km="2.0" data-reg="15" data-disc="12">Poblacion → Maybato (2.0 km)</option>
-                <option value="igbonglo" data-km="7.5" data-reg="30" data-disc="24">Poblacion → Barangay Igbonglo (7.5 km)</option>
-              </select>
-
-              <label>Passenger Category:</label>
-              <div class="toda-chips" role="radiogroup" aria-label="Select passenger type">
-                <button type="button" class="toda-chip active" data-ptype="regular">Regular</button>
-                <button type="button" class="toda-chip" data-ptype="student">Student (-20%)</button>
-                <button type="button" class="toda-chip" data-ptype="senior">Senior (-20%)</button>
-                <button type="button" class="toda-chip" data-ptype="pwd">PWD (-20%)</button>
-              </div>
-
-              <label class="toda-special-toggle">
-                <input type="checkbox" id="toda-special-trip">
-                <span>Special Trip (Pakyaw / Solo ride)</span>
-              </label>
-
-              <div class="toda-fare-box">
-                <div>
-                  <span style="font-size: 11px; color: #435b49; font-weight: 600;">Regulated Fare:</span>
-                  <strong id="toda-calculated-fare">₱15.00</strong>
-                </div>
-                <small id="toda-fare-note">Regulated standard rate (MO 2022-18 &amp; 2024-01)</small>
-              </div>
-
-              <button class="toda-report-btn" type="button" id="toda-report-btn">
-                <span>Report Overcharge / Incident</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </button>
-
-              <a href="https://kylho1231.github.io/TODA/" target="_blank" rel="noopener noreferrer" class="aquaflow-live-chip" style="color: #1e3523; border-color: #86efac; margin-top: 8px;">Open Full Web App &amp; Matrix (kylho1231.github.io/TODA) ↗</a>
-            </div>
-          </div>
-          <span class="visual-note">Interactive Android simulation · San Jose de Buenavista, Antique</span>
-          <span class="visual-corner" aria-hidden="true">↗</span>
+        <div class="project-visual visual-toda toda-web-visual">
+          <figure class="toda-web-preview">
+            <img src="picture/toda-web-preview.png" width="1366" height="1000" loading="lazy" decoding="async" alt="San Jose TODA’s blue-and-white web fare calculator showing the ride form and fare summary.">
+            <figcaption>Redesigned web calculator · San Jose de Buenavista, Antique</figcaption>
+          </figure>
         </div>
       </article>
 
