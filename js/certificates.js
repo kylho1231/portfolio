@@ -11,8 +11,6 @@
   const stage = document.getElementById("cert-stage");
   const track = document.getElementById("cert-track");
   const grid = document.getElementById("cert-grid");
-  const dotsWrap = document.getElementById("cert-dots");
-  const counterEl = document.getElementById("cert-counter");
   const liveStatusEl = document.getElementById("cert-live-status");
 
   if (!stageShell || !stage || !track) return;
@@ -26,10 +24,7 @@
   const CERTIFICATES = [
     {
       id: "wvsu-masterkey-2026",
-      kind: "CERTIFICATE OF PARTICIPATION",
-      status: "verified",
-      category: "verified",
-      categoryLabel: "Data & ICT · Verified",
+      topic: "Data & ICT",
       title: "MASTERKEY: Governing Data, Ensuring Quality, Mastering Information",
       issuer: "West Visayas State University — College of Information and Communications Technology",
       date: "October 24, 2026",
@@ -42,561 +37,331 @@
     },
     {
       id: "sac-ite-cybersecurity-2026",
-      kind: "CERTIFICATE OF PARTICIPATION",
-      status: "verified",
-      category: "verified",
-      categoryLabel: "Cybersecurity · Verified",
+      topic: "Cybersecurity",
       title: "Securing the User Experience: The Role of Cybersecurity in Modern Web and Mobile Application Design",
-      issuer: "St. Anthony's College — Information Technology Department",
+      issuer: "St. Anthony’s College — Information Technology Department",
       date: "October 13, 2026",
       location: "The ATRIUM, Dalipe, San Jose, Antique",
       hours: "ITE Seminar · Certificate of Participation",
       signatories: "Odette Mae E. Santos, LPT (ITE 101 Instructor) · Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department)",
-      summary: "Actively participated in the St. Anthony's College Information Technology Department ITE Seminar on integrating cybersecurity practices into modern web and mobile user experience design.",
+      summary: "Actively participated in the St. Anthony’s College Information Technology Department ITE Seminar on integrating cybersecurity practices into modern web and mobile user experience design.",
       takeaways: ["Web & Mobile Security", "Secure UX Design", "Application Hardening", "SAC IT Department"],
       image: "picture/certificates/sac-ite-cybersecurity-2026.jpg"
     },
     {
-      id: "pending-seminar-03",
-      kind: "ISSUANCE PENDING",
-      status: "pending",
-      category: "pending",
-      categoryLabel: "Coming Soon",
-      title: "Additional Seminar & Training Credential",
-      issuer: "Upcoming Upload Slot",
-      date: "2026",
-      location: "Philippines",
-      hours: "Attended Seminar · Pending Copy",
-      signatories: "Will be added once released by organizers",
-      summary: "Reserved carousel slot for additional seminars and technical workshops attended as soon as the official certificates are issued.",
-      takeaways: ["Continuous Learning", "Adding Soon"],
-      image: null
+      id: "sac-picture-perfect-2026",
+      topic: "Photography",
+      title: "Picture Perfect: Foundations of Photography and Creative Editing",
+      issuer: "St. Anthony’s College — Information Technology Department",
+      date: "September 25, 2026",
+      location: "DW204–205, St. Anthony’s College, San Jose, Antique",
+      hours: "ITE 101 Seminar · Certificate of Participation",
+      signatories: "Odette Mae E. Santos, LPT (ITE 101 Instructor) · Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department)",
+      summary: "I attended this ITE 101 seminar on the foundations of photography and creative editing at St. Anthony’s College.",
+      takeaways: ["Photography", "Creative Editing"],
+      image: "picture/certificates/sac-picture-perfect-2026.jpg"
     }
   ];
 
-  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  const state = {
-    category: "all",
-    view: "carousel",
-    activeIndex: 0,
-    autoPlay: !reducedMotionQuery.matches,
-    isHovering: false,
-    isFocusedWithin: false,
-    isDragging: false,
-    dragStartX: 0,
-    dragCurrentX: 0,
-    dragMoved: false,
-    modalIndex: null,
-    timerId: null,
-    wheelLockUntil: 0
-  };
-
-  const filterButtons = Array.from(document.querySelectorAll("[data-cert-filter]"));
-  const viewButtons = Array.from(document.querySelectorAll("[data-cert-view]"));
-  const prevBtn = document.getElementById("cert-prev");
-  const nextBtn = document.getElementById("cert-next");
-  const pauseBtn = document.getElementById("cert-pause");
-  const pauseLabelEl = document.getElementById("cert-pause-label");
-  const inspectBtn = document.getElementById("cert-inspect-active");
-
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const filters = document.querySelector(".cert-filters");
+  const topicSelect = document.querySelector(".cert-topic-select");
+  const viewButtons = document.querySelectorAll("[data-cert-view]");
   const dialog = document.getElementById("cert-dialog");
-  const dialogPreview = document.getElementById("cert-dialog-preview");
-  const dialogTitle = document.getElementById("cert-dialog-title");
-  const dialogCategory = document.getElementById("cert-dialog-category");
-  const dialogSummary = document.getElementById("cert-dialog-summary");
-  const dialogTakeaways = document.getElementById("cert-dialog-takeaways");
-  const dialogIssuer = document.getElementById("cert-dialog-issuer");
-  const dialogDate = document.getElementById("cert-dialog-date");
-  const dialogLocation = document.getElementById("cert-dialog-location");
-  const dialogHours = document.getElementById("cert-dialog-hours");
-  const dialogSignatories = document.getElementById("cert-dialog-signatories");
+  const preview = document.getElementById("cert-dialog-preview");
   const dialogPrev = document.getElementById("cert-dialog-prev");
   const dialogNext = document.getElementById("cert-dialog-next");
-  const dialogClose = document.getElementById("cert-dialog-close");
 
-  function getFiltered() {
-    if (state.category === "all") return CERTIFICATES;
-    return CERTIFICATES.filter(c => c.category === state.category);
-  }
+  let items = CERTIFICATES;
+  let current = Math.max(0, items.findIndex(cert => cert.id === "sac-picture-perfect-2026"));
+  let position = current;
+  let frame = 0;
+  let countdown = null;
+  let keyboardBrowsing = false;
+  let inspecting = false;
+  let inView = false;
+  let drag = null;
 
-  function wrapIndex(idx, total) {
-    if (total <= 0) return 0;
-    return ((idx % total) + total) % total;
-  }
+  const pad2 = n => String(n).padStart(2, "0");
+  const wrap = n => ((n % items.length) + items.length) % items.length;
 
-  function pad2(n) {
-    return String(n).padStart(2, "0");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function buildSheetMarkup(cert, isModal = false) {
-    if (cert.image) {
-      return `
-        <div class="cert-sheet cert-sheet--photo">
-          <img class="cert-sheet-img" src="${escapeHtml(cert.image)}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="${isModal ? "eager" : "lazy"}">
-          ${isModal ? "" : '<span class="cert-inspect-badge">Click to inspect</span>'}
-        </div>
-      `;
-    }
-    return `
-      <div class="cert-sheet cert-sheet--pending">
-        <div class="cert-sheet-top">
-          <span class="cert-sheet-kind">${escapeHtml(cert.kind)}</span>
-          <span class="cert-seal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+  function makeCard(cert, index, isGrid) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = isGrid ? "cert-grid-card" : "cert-card";
+    // The stage is a single keyboard stop. Arrow keys select, Enter inspects.
+    if (!isGrid) card.tabIndex = -1;
+    card.innerHTML = `
+      <img class="cert-sheet" alt="" draggable="false">
+      <span class="cert-card-meta">
+        <span class="cert-card-row">
+          <span class="cert-cat-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Verified" role="img"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            <span></span>
           </span>
-        </div>
-        <div class="cert-sheet-body">
-          <p class="cert-sheet-recipient">JHON KYLHO ESTRABO · SEMINAR ARCHIVE</p>
-          <h3 class="cert-sheet-title">${escapeHtml(cert.title)}</h3>
-        </div>
-        <div class="cert-sheet-bottom">
-          <span>${escapeHtml(cert.issuer)}</span>
-          <span>${escapeHtml(cert.date)}</span>
-        </div>
-        ${isModal ? "" : '<span class="cert-inspect-badge">Click to view details</span>'}
-      </div>
-    `;
+          <span class="cert-card-date"></span>
+        </span>
+        <strong class="cert-card-title"></strong>
+        <span class="cert-card-issuer"></span>
+      </span>`;
+    card.querySelector("img").src = cert.image;
+    card.querySelector(".cert-cat-pill span").textContent = cert.topic;
+    card.querySelector(".cert-card-date").textContent = cert.date;
+    card.querySelector(".cert-card-title").textContent = cert.title.split(":")[0];
+    card.querySelector(".cert-card-issuer").textContent = cert.issuer.split(" — ")[0];
+    card.setAttribute("aria-label", `Inspect ${cert.title}, ${index + 1} of ${items.length}`);
+    card.setAttribute("aria-haspopup", "dialog");
+    card.addEventListener("click", () => openDialog(index));
+    return card;
   }
 
   function renderCards() {
-    const items = getFiltered();
-    state.activeIndex = wrapIndex(state.activeIndex, items.length);
+    cancelAnimationFrame(frame);
+    position = current;
+    track.replaceChildren(...items.map((cert, i) => makeCard(cert, i, false)));
+    grid.replaceChildren(...items.map((cert, i) => makeCard(cert, i, true)));
+    dialog.querySelector(".cert-dialog-footer").hidden = items.length < 2;
+    stageShell.classList.toggle("is-single", items.length === 1);
+    updateSelection();
+    draw(position);
+    restartCountdown();
+  }
 
-    track.innerHTML = items.map((cert, i) => `
-      <article class="cert-card" role="group" aria-roledescription="slide" aria-label="${escapeHtml(cert.title)} (${i + 1} of ${items.length})" tabindex="0" data-index="${i}">
-        ${buildSheetMarkup(cert, false)}
-        <div class="cert-card-meta">
-          <div class="cert-card-row">
-            <span class="cert-cat-pill">${escapeHtml(cert.categoryLabel)}</span>
-            <span class="cert-card-date">${escapeHtml(cert.date)}</span>
-          </div>
-          <p class="cert-card-issuer">${escapeHtml(cert.issuer)}</p>
-          <div class="cert-card-row">
-            <span class="mono" style="color: var(--muted); font-size: 11px;">${escapeHtml(cert.hours)}</span>
-            <span class="cert-card-action">Inspect <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-    `).join("");
+  function updateSelection(announce = false) {
+    const label = `Certificate ${current + 1} of ${items.length}. ${items[current].title}`;
+    stage.setAttribute("aria-description", label);
+    if (announce) liveStatusEl.textContent = label;
+  }
 
-    if (grid) {
-      grid.innerHTML = items.map((cert, i) => `
-        <button type="button" class="cert-grid-card" data-grid-index="${i}" aria-label="Inspect ${escapeHtml(cert.title)}">
-          ${buildSheetMarkup(cert, false)}
-          <div class="cert-card-meta">
-            <div class="cert-card-row">
-              <span class="cert-cat-pill">${escapeHtml(cert.categoryLabel)}</span>
-              <span class="cert-card-date">${escapeHtml(cert.date)}</span>
-            </div>
-            <p class="cert-card-issuer">${escapeHtml(cert.issuer)}</p>
-            <div class="cert-card-row">
-              <span class="mono" style="color: var(--muted); font-size: 11px;">${escapeHtml(cert.hours)}</span>
-              <span class="cert-card-action">Inspect <span aria-hidden="true">→</span></span>
-            </div>
-          </div>
-        </button>
-      `).join("");
-
-      grid.querySelectorAll("[data-grid-index]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.gridIndex);
-          state.activeIndex = idx;
-          updatePositions();
-          openDialog(idx);
-        });
-      });
+  // All cards share one continuous position. The rear card travels behind the
+  // two foreground cards, including when the index wraps from last to first.
+  function draw(value) {
+    position = value;
+    const count = items.length;
+    for (let i = 0; i < count; i++) {
+      const card = track.children[i];
+      const relative = i - value;
+      const offset = relative - count * Math.round(relative / count);
+      const distance = Math.abs(offset);
+      const angle = offset * 2 * Math.PI / 3;
+      const depth = Math.cos(angle);
+      const side = Math.sin(angle);
+      const x = side * (70 - 15 * depth);
+      const scale = .88 + .12 * depth;
+      card.style.transform = `translate3d(${x}%, 0, 0) perspective(1200px) rotateY(${-24 * side}deg) scale(${scale})`;
+      if (count > 3) {
+        card.style.opacity = String(Math.min(1, Math.max(0, 3 - distance * 2)));
+        card.inert = distance >= 1.5;
+      }
+      const layer = distance < .5 ? "3" : distance <= 1 ? "2" : "1";
+      const sideName = layer === "3" ? "center" : offset > 0 ? "right" : "left";
+      if (card.dataset.side !== sideName) card.dataset.side = sideName;
+      if (card.style.zIndex !== layer) {
+        card.style.zIndex = layer;
+        card.dataset.active = String(layer === "3");
+      }
     }
+  }
 
-    if (dotsWrap) {
-      dotsWrap.innerHTML = items.map((cert, i) => `
-        <button type="button" class="cert-dot-btn" data-dot-index="${i}" aria-label="Go to certificate ${i + 1}: ${escapeHtml(cert.title)}" aria-current="${i === state.activeIndex ? "true" : "false"}">
-          <span aria-hidden="true"></span>
-        </button>
-      `).join("");
+  function goTo(index, automatic = false, released = false) {
+    cancelAnimationFrame(frame);
+    current = wrap(index);
+    updateSelection(!automatic);
 
-      dotsWrap.querySelectorAll("[data-dot-index]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          goTo(Number(btn.dataset.dotIndex));
-        });
-      });
-    }
-
-    track.querySelectorAll(".cert-card").forEach(card => {
-      const idx = Number(card.dataset.index);
-      card.addEventListener("click", () => {
-        if (state.dragMoved) return;
-        if (idx === state.activeIndex) {
-          openDialog(idx);
+    const start = position;
+    const delta = current - start;
+    const travel = delta - items.length * Math.round(delta / items.length);
+    if (reducedMotion.matches || Math.abs(travel) < .001) {
+      draw(current);
+    } else {
+      const duration = automatic ? 980 : released ? 460 : 660;
+      const startTime = performance.now();
+      function tick(now) {
+        const t = Math.max(0, Math.min(1, (now - startTime) / duration));
+        const eased = released ? 1 - (1 - t) ** 3 : t * t * (3 - 2 * t);
+        if (t < 1) {
+          draw(start + travel * eased);
+          frame = requestAnimationFrame(tick);
         } else {
-          goTo(idx);
+          draw(current);
         }
-      });
-      card.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          if (idx === state.activeIndex) {
-            openDialog(idx);
-          } else {
-            goTo(idx);
-          }
-        }
-      });
-    });
-
-    updatePositions();
-  }
-
-  function shortestOffset(index, active, total) {
-    let diff = index - active;
-    if (total <= 1) return 0;
-    const half = total / 2;
-    if (diff > half) diff -= total;
-    if (diff < -half) diff += total;
-    return diff;
-  }
-
-  function updatePositions(dragDeltaX = 0) {
-    const items = getFiltered();
-    const total = items.length;
-    const cards = track.querySelectorAll(".cert-card");
-    const stageWidth = stage.clientWidth || 900;
-    const compact = stageWidth < 640;
-    const stepX = compact ? Math.min(stageWidth * 0.72, 260) : Math.min(stageWidth * 0.31, 310);
-
-    cards.forEach((card, i) => {
-      const offset = shortestOffset(i, state.activeIndex, total);
-      const absOff = Math.abs(offset);
-      const visibleLimit = compact ? 1 : 2;
-      const isVisible = absOff <= visibleLimit;
-      const isActive = offset === 0;
-
-      const dragShift = dragDeltaX * 0.85;
-      const tx = offset * stepX + dragShift;
-      const tz = isActive ? 0 : -110 * absOff;
-      const ry = Math.max(-46, Math.min(46, offset * -24 + (dragDeltaX / stepX) * -10));
-      const scale = isActive ? 1 : Math.max(0.68, 1 - absOff * 0.16);
-      const opacity = !isVisible ? 0 : isActive ? 1 : absOff === 1 ? (compact ? 0.52 : 0.76) : 0.42;
-      const z = 20 - Math.round(absOff * 4);
-
-      card.style.setProperty("--tx", `${tx.toFixed(1)}px`);
-      card.style.setProperty("--tz", `${tz.toFixed(1)}px`);
-      card.style.setProperty("--ry", `${ry.toFixed(1)}deg`);
-      card.style.setProperty("--scale", scale.toFixed(3));
-      card.style.setProperty("--opacity", opacity.toFixed(2));
-      card.style.setProperty("--z", String(z));
-      card.dataset.active = String(isActive);
-      card.dataset.pos = isVisible ? String(offset) : "hidden";
-      card.setAttribute("aria-hidden", isVisible ? "false" : "true");
-    });
-
-    if (counterEl) {
-      counterEl.textContent = `${pad2(state.activeIndex + 1)} / ${pad2(total)}`;
-    }
-
-    if (dotsWrap) {
-      dotsWrap.querySelectorAll("[data-dot-index]").forEach(btn => {
-        const active = Number(btn.dataset.dotIndex) === state.activeIndex;
-        btn.setAttribute("aria-current", active ? "true" : "false");
-      });
-    }
-
-    if (liveStatusEl && items[state.activeIndex]) {
-      liveStatusEl.textContent = `Certificate ${state.activeIndex + 1} of ${total}: ${items[state.activeIndex].title}`;
-    }
-  }
-
-  function goTo(index) {
-    const items = getFiltered();
-    if (!items.length) return;
-    state.activeIndex = wrapIndex(index, items.length);
-    updatePositions(0);
-    restartAutoTimer();
-  }
-
-  function step(delta) {
-    goTo(state.activeIndex + delta);
-  }
-
-  function isEffectivelyPaused() {
-    return (
-      !state.autoPlay ||
-      state.view !== "carousel" ||
-      state.isHovering ||
-      state.isFocusedWithin ||
-      state.isDragging ||
-      Boolean(dialog && dialog.open) ||
-      getFiltered().length <= 1
-    );
-  }
-
-  function syncMotionUi() {
-    const paused = !state.autoPlay;
-    stageShell.dataset.paused = String(paused || isEffectivelyPaused());
-
-    if (pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", String(paused));
-      pauseBtn.setAttribute("aria-label", paused ? "Resume carousel auto-rotation" : "Pause carousel auto-rotation");
-    }
-    if (pauseLabelEl) {
-      pauseLabelEl.textContent = paused ? "Resume" : "Pause";
-    }
-  }
-
-  function stopAutoTimer() {
-    if (state.timerId !== null) {
-      window.clearInterval(state.timerId);
-      state.timerId = null;
-    }
-  }
-
-  function restartAutoTimer() {
-    stopAutoTimer();
-    syncMotionUi();
-    if (isEffectivelyPaused()) return;
-    state.timerId = window.setInterval(() => {
-      if (!isEffectivelyPaused()) {
-        state.activeIndex = wrapIndex(state.activeIndex + 1, getFiltered().length);
-        updatePositions(0);
       }
-    }, 3400);
+      frame = requestAnimationFrame(tick);
+    }
+    restartCountdown();
   }
 
-  /* Pointer & Touch Swipe / Drag (only capture pointer once drag threshold is crossed so card clicks always fire) */
-  let capturedPointerId = null;
+  // Schedule one advance at a time so interactions reset the viewing time.
+  function restartCountdown() {
+    window.clearTimeout(countdown);
+    const playing = inView && !document.hidden && !stageShell.hidden && items.length > 1
+      && !reducedMotion.matches && !keyboardBrowsing && !drag && !dialog.open;
+    stageShell.classList.toggle("is-playing", playing);
+    if (playing) countdown = window.setTimeout(() => goTo(current + 1, true), 4800);
+  }
 
-  stage.addEventListener("pointerdown", e => {
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    state.isDragging = true;
-    state.dragStartX = e.clientX;
-    state.dragCurrentX = e.clientX;
-    state.dragMoved = false;
-    capturedPointerId = null;
-    stopAutoTimer();
-    syncMotionUi();
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    restartCountdown();
+  }).observe(stageShell);
+  document.addEventListener("visibilitychange", restartCountdown);
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      cancelAnimationFrame(frame);
+      draw(current);
+    }
+    restartCountdown();
   });
 
-  stage.addEventListener("pointermove", e => {
-    if (!state.isDragging) return;
-    state.dragCurrentX = e.clientX;
-    const dx = state.dragCurrentX - state.dragStartX;
-    if (Math.abs(dx) > 8) {
-      if (!state.dragMoved) {
-        state.dragMoved = true;
-        stage.classList.add("is-dragging");
-        try {
-          stage.setPointerCapture(e.pointerId);
-          capturedPointerId = e.pointerId;
-        } catch (_) { /* ignore */ }
-      }
-      updatePositions(dx);
+  // Pause while navigating by keyboard, but keep rotating after a preview closes.
+  stage.addEventListener("focus", () => {
+    keyboardBrowsing = !inspecting && stage.matches(":focus-visible");
+    restartCountdown();
+  });
+  stage.addEventListener("focusout", () => {
+    keyboardBrowsing = false;
+    restartCountdown();
+  });
+  stageShell.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      keyboardBrowsing = true;
+      goTo(current + (event.key === "ArrowLeft" ? -1 : 1));
+    } else if (event.target === stage && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openDialog(current);
     }
   });
 
-  function finishDrag(e) {
-    if (!state.isDragging) return;
-    const dx = state.dragCurrentX - state.dragStartX;
-    const wasDrag = state.dragMoved;
-    state.isDragging = false;
+  // Wait for horizontal intent so taps still inspect and vertical swipes scroll.
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || items.length < 2) return;
+    keyboardBrowsing = false;
+    // A moving card can slide away between pointer down and up.
+    // Keep the tap on the original card until a horizontal drag takes over.
+    const target = event.target.closest(".cert-card") || stage;
+    target.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false,
+      spacing: track.children[0].offsetWidth * .85 };
+    restartCountdown();
+  });
+  stage.addEventListener("pointermove", event => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add("is-dragging");
+      drag.moved = true;
+      drag.start = position;
+    }
+    cancelAnimationFrame(frame);
+    drag.offset = Math.max(-1, Math.min(1, -dx / drag.spacing));
+    if (!reducedMotion.matches) {
+      frame = requestAnimationFrame(() => draw(drag.start + drag.offset));
+    }
+  });
+  function finishDrag(event) {
+    if (event.pointerId !== drag?.id) return;
+    const { moved, offset, start } = drag;
+    drag = null;
     stage.classList.remove("is-dragging");
-    if (capturedPointerId !== null) {
-      try { stage.releasePointerCapture(capturedPointerId); } catch (_) { /* ignore */ }
-      capturedPointerId = null;
+    if (moved) {
+      const step = event.type === "pointerup" && Math.abs(offset) >= .16 ? Math.sign(offset) : 0;
+      goTo(Math.round(start) + step, false, true);
+    } else {
+      restartCountdown();
     }
-
-    if (wasDrag) {
-      const threshold = 48;
-      if (dx <= -threshold) {
-        const steps = Math.min(2, Math.max(1, Math.round(Math.abs(dx) / 220)));
-        state.activeIndex = wrapIndex(state.activeIndex + steps, getFiltered().length);
-      } else if (dx >= threshold) {
-        const steps = Math.min(2, Math.max(1, Math.round(Math.abs(dx) / 220)));
-        state.activeIndex = wrapIndex(state.activeIndex - steps, getFiltered().length);
-      }
-      updatePositions(0);
-      window.setTimeout(() => { state.dragMoved = false; }, 60);
-    }
-
-    restartAutoTimer();
   }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  stage.addEventListener("lostpointercapture", event => {
+    if (event.target === stage) finishDrag(event);
+  });
 
-  stage.addEventListener("pointerup", finishDrag);
-  stage.addEventListener("pointercancel", finishDrag);
-
-  /* Horizontal trackpad / shift-wheel swipe */
-  stage.addEventListener("wheel", e => {
-    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-    if (Math.abs(horizontal) < 18) return;
-    e.preventDefault();
-    const now = Date.now();
-    if (now < state.wheelLockUntil) return;
-    state.wheelLockUntil = now + 380;
-    step(horizontal > 0 ? 1 : -1);
+  let wheelLockUntil = 0;
+  stage.addEventListener("wheel", event => {
+    if (items.length < 2 || drag || event.ctrlKey) return;
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : (event.shiftKey ? event.deltaY : 0);
+    if (Math.abs(horizontal) < 12) return;
+    event.preventDefault();
+    if (performance.now() < wheelLockUntil) return;
+    wheelLockUntil = performance.now() + 600;
+    goTo(current + Math.sign(horizontal));
   }, { passive: false });
 
-  /* Pause on hover / focus inside */
-  stageShell.addEventListener("mouseenter", () => {
-    state.isHovering = true;
-    stopAutoTimer();
-    syncMotionUi();
-  });
-
-  stageShell.addEventListener("mouseleave", () => {
-    state.isHovering = false;
-    restartAutoTimer();
-  });
-
-  stageShell.addEventListener("focusin", () => {
-    state.isFocusedWithin = true;
-    stopAutoTimer();
-    syncMotionUi();
-  });
-
-  stageShell.addEventListener("focusout", e => {
-    if (!stageShell.contains(e.relatedTarget)) {
-      state.isFocusedWithin = false;
-      restartAutoTimer();
+  function filterBy(topic) {
+    const selected = items[current];
+    items = topic ? CERTIFICATES.filter(cert => cert.topic === topic) : CERTIFICATES;
+    current = Math.max(0, items.indexOf(selected));
+    topicSelect.value = topic;
+    for (const button of filters.children) {
+      button.setAttribute("aria-pressed", String(button.value === topic));
     }
-  });
-
-  /* Keyboard arrows */
-  stageShell.addEventListener("keydown", e => {
-    if (dialog && dialog.open) return;
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      step(-1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      step(1);
-    }
-  });
-
-  /* Buttons */
-  if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
-  if (nextBtn) nextBtn.addEventListener("click", () => step(1));
-
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", () => {
-      state.autoPlay = !state.autoPlay;
-      restartAutoTimer();
-    });
+    renderCards();
+    liveStatusEl.textContent = topic ? `Showing ${items.length} for ${topic}` : `Showing all ${items.length} certificates`;
   }
-
-  if (inspectBtn) {
-    inspectBtn.addEventListener("click", () => openDialog(state.activeIndex));
+  const topics = new Set(CERTIFICATES.map(cert => cert.topic));
+  for (const topic of ["", ...topics]) {
+    const label = topic || `All (${CERTIFICATES.length})`;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "cert-filter-btn";
+    button.value = topic;
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(!topic));
+    button.addEventListener("click", () => filterBy(topic));
+    filters.append(button);
+    topicSelect.add(new Option(label, topic));
   }
-
-  /* Category Filters */
-  filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.category = btn.dataset.certFilter || "all";
-      state.activeIndex = 0;
-      filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      renderCards();
-      restartAutoTimer();
-    });
-  });
-
-  /* View Switch (3D Carousel vs Grid) */
-  viewButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextView = btn.dataset.certView === "grid" ? "grid" : "carousel";
-      state.view = nextView;
-      viewButtons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      stageShell.hidden = nextView === "grid";
-      if (grid) grid.hidden = nextView !== "grid";
-      if (nextView === "carousel") {
-        updatePositions(0);
-      }
-      restartAutoTimer();
-    });
-  });
-
-  /* Lightbox Dialog */
-  function populateDialog(index) {
-    const items = getFiltered();
-    if (!items.length || !dialog) return;
-    const safeIdx = wrapIndex(index, items.length);
-    state.modalIndex = safeIdx;
-    const cert = items[safeIdx];
-
-    if (dialogPreview) dialogPreview.innerHTML = buildSheetMarkup(cert, true);
-    if (dialogTitle) dialogTitle.textContent = cert.title;
-    if (dialogCategory) dialogCategory.textContent = `${cert.categoryLabel.toUpperCase()} · ${pad2(safeIdx + 1)} / ${pad2(items.length)}`;
-    if (dialogSummary) dialogSummary.textContent = cert.summary;
-    if (dialogIssuer) dialogIssuer.textContent = cert.issuer;
-    if (dialogDate) dialogDate.textContent = cert.date;
-    if (dialogLocation) dialogLocation.textContent = cert.location;
-    if (dialogHours) dialogHours.textContent = cert.hours;
-    if (dialogSignatories) dialogSignatories.textContent = cert.signatories;
-    if (dialogTakeaways) {
-      dialogTakeaways.innerHTML = cert.takeaways.map(t => `<li>${escapeHtml(t)}</li>`).join("");
-    }
-  }
+  topicSelect.addEventListener("change", () => filterBy(topicSelect.value));
+  viewButtons.forEach(button => button.addEventListener("click", () => {
+    viewButtons.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    stageShell.hidden = button.dataset.certView === "grid";
+    grid.hidden = !stageShell.hidden;
+    restartCountdown();
+  }));
 
   function openDialog(index) {
-    if (!dialog) return;
-    populateDialog(index);
-    stopAutoTimer();
-    if (!dialog.open) {
-      dialog.showModal();
-      dialog.scrollTop = 0;
+    cancelAnimationFrame(frame);
+    current = wrap(index);
+    updateSelection();
+    draw(current);
+    const cert = items[current];
+    preview.href = cert.image;
+    preview.querySelector("img").src = cert.image;
+    const fields = {
+      title: cert.title,
+      category: `${cert.topic.toUpperCase()} · VERIFIED · ${pad2(current + 1)} / ${pad2(items.length)}`,
+      summary: cert.summary, issuer: cert.issuer, date: cert.date,
+      location: cert.location, hours: cert.hours, signatories: cert.signatories
+    };
+    for (const [name, value] of Object.entries(fields)) {
+      document.getElementById("cert-dialog-" + name).textContent = value;
     }
-    syncMotionUi();
+    document.getElementById("cert-dialog-takeaways").replaceChildren(...cert.takeaways.map(topic => {
+      const li = document.createElement("li");
+      li.textContent = topic;
+      return li;
+    }));
+    inspecting = true;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    restartCountdown();
   }
-
-  if (dialog) {
-    dialog.addEventListener("close", () => {
-      state.modalIndex = null;
-      restartAutoTimer();
-    });
-    dialog.addEventListener("click", e => {
-      if (e.target === dialog) dialog.close();
-    });
-  }
-
-  if (dialogClose) {
-    dialogClose.addEventListener("click", () => {
-      if (dialog && dialog.open) dialog.close();
-    });
-  }
-
-  if (dialogPrev) {
-    dialogPrev.addEventListener("click", () => {
-      const nextIdx = (state.modalIndex ?? state.activeIndex) - 1;
-      state.activeIndex = wrapIndex(nextIdx, getFiltered().length);
-      updatePositions(0);
-      populateDialog(state.activeIndex);
-    });
-  }
-
-  if (dialogNext) {
-    dialogNext.addEventListener("click", () => {
-      const nextIdx = (state.modalIndex ?? state.activeIndex) + 1;
-      state.activeIndex = wrapIndex(nextIdx, getFiltered().length);
-      updatePositions(0);
-      populateDialog(state.activeIndex);
-    });
-  }
-
-  /* Responsive recalculation & reduced motion changes */
-  window.addEventListener("resize", () => {
-    if (state.view === "carousel") updatePositions(0);
-  }, { passive: true });
-
-  reducedMotionQuery.addEventListener("change", () => {
-    state.autoPlay = !reducedMotionQuery.matches;
-    restartAutoTimer();
+  document.getElementById("cert-dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (track.contains(document.activeElement)) stage.focus({ preventScroll: true });
+    inspecting = false;
+    restartCountdown();
+  });
+  dialogPrev.addEventListener("click", () => openDialog(current - 1));
+  dialogNext.addEventListener("click", () => openDialog(current + 1));
+  dialog.addEventListener("keydown", event => {
+    if (items.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    openDialog(current + (event.key === "ArrowLeft" ? -1 : 1));
   });
 
   renderCards();
-  restartAutoTimer();
 })();

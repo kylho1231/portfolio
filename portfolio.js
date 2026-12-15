@@ -25,9 +25,9 @@ if (soundButton) {
     try { localStorage.setItem("portfolio-sound", String(soundEnabled)); } catch {}
     if (soundEnabled) {
       playSound("success");
-      notify("Sound effects enabled! 🔊");
+      notify("Sound effects enabled.");
     } else {
-      notify("Sound effects muted 🔇");
+      notify("Sound effects muted.");
     }
   });
 }
@@ -94,13 +94,12 @@ function setTheme(theme, persist = false) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   if (themeButton) {
     themeButton.setAttribute("aria-pressed", String(dark));
-    themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+    themeButton.setAttribute("aria-label", "Dark mode");
     themeButton.title = `Switch to ${dark ? "light" : "dark"} mode`;
   }
   const metaTheme = $("meta[name='theme-color']");
-  if (metaTheme) metaTheme.content = dark ? "#0a0e17" : "#f8fafc";
+  if (metaTheme) metaTheme.content = dark ? "#06080e" : "#fafafa";
   window.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
-  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   if (persist) {
     chosenTheme = theme;
     playSound("switch");
@@ -133,7 +132,7 @@ function randomAccent() {
   const others = accents.filter(a => a !== current);
   const next = others[Math.floor(Math.random() * others.length)];
   setAccent(next, true);
-  notify(`Color palette switched to ${next.toUpperCase()}! 🎨`);
+  notify(`Color palette switched to ${next.toUpperCase()}!`);
 }
 
 /* ----------------------------------------------------
@@ -185,7 +184,7 @@ if (labCopyBtn) {
     try {
       await navigator.clipboard.writeText(code.textContent);
       playSound("success");
-      notify("Code snippet copied to clipboard! 📋");
+      notify("Code snippet copied to clipboard!");
     } catch {
       notify("Select the code to copy.");
     }
@@ -206,8 +205,11 @@ function setMenu(open) {
 if (menuButton && navigation) {
   menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
   navigation.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
-  document.addEventListener("click", event => { if (!event.target.closest(".site-header")) setMenu(false); });
-  window.matchMedia("(max-width: 600px)").addEventListener("change", () => setMenu(false));
+  document.addEventListener("click", event => { if (!event.target.closest(".header-inner nav")) setMenu(false); });
+  window.matchMedia("(max-width: 960px)").addEventListener("change", () => setMenu(false));
+  document.addEventListener("focusin", event => {
+    if (!event.target.closest(".header-inner nav")) setMenu(false);
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { setMenu(false); menuButton.focus(); }
   });
@@ -217,67 +219,63 @@ if (menuButton && navigation) {
    Project Tabs, Filters & Pagination
 ---------------------------------------------------- */
 const projectTabs = $$("[data-project]");
+const visibleProjects = () => projectTabs.filter(tab => !tab.hidden);
 function selectProject(id, focus = false, silent = false) {
-  if (!projectTabs.some(tab => tab.dataset.project === id)) return;
+  const visible = visibleProjects();
+  const currentIndex = visible.findIndex(tab => tab.dataset.project === id);
+  if (currentIndex === -1) return;
   projectTabs.forEach(tab => {
     const active = tab.dataset.project === id;
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
-    const panel = $(`#${tab.getAttribute("aria-controls")}`);
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
     if (panel) panel.hidden = !active;
     if (active && focus) tab.focus();
   });
-  const currentIndex = projectTabs.findIndex(tab => tab.dataset.project === id);
   const posElem = $("#project-position");
   if (posElem) {
-    posElem.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(projectTabs.length).padStart(2, "0")}`;
-    posElem.setAttribute("aria-label", `Project ${currentIndex + 1} of ${projectTabs.length}: ${$("strong", projectTabs[currentIndex]).textContent}`);
+    posElem.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`;
+    posElem.setAttribute("aria-label", `Project ${currentIndex + 1} of ${visible.length}: ${$("strong", visible[currentIndex]).textContent}`);
   }
-  if (!silent) {
-    playSound("click");
-    scheduleScrollUpdate();
-  }
+  if (!silent) playSound("click");
+  scheduleScrollUpdate();
 }
 
-projectTabs.forEach((tab, index) => {
+function stepProject(step, focus = false) {
+  const tabs = visibleProjects();
+  const current = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+  const next = (current + step + tabs.length) % tabs.length;
+  selectProject(tabs[next].dataset.project, focus);
+}
+
+projectTabs.forEach(tab => {
   tab.addEventListener("click", () => selectProject(tab.dataset.project));
   tab.addEventListener("keydown", event => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? projectTabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + projectTabs.length) % projectTabs.length;
-    selectProject(projectTabs[next].dataset.project, true);
+    if (event.key === "Home" || event.key === "End") {
+      selectProject(visibleProjects().at(event.key === "Home" ? 0 : -1).dataset.project, true);
+    } else {
+      stepProject(event.key === "ArrowRight" ? 1 : -1, true);
+    }
   });
 });
-
 $$("[data-project-step]").forEach(button => button.addEventListener("click", () => {
-  const current = projectTabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
-  const next = (current + Number(button.dataset.projectStep) + projectTabs.length) % projectTabs.length;
-  selectProject(projectTabs[next].dataset.project);
+  stepProject(Number(button.dataset.projectStep));
 }));
 
-/* Work Category Filter Pills */
 const workFilterBtns = $$(".work-filter-btn");
 workFilterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     const filter = btn.dataset.filter;
     workFilterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    projectTabs.forEach(tab => {
+      tab.hidden = filter !== "all" && !tab.dataset.category.split(" ").includes(filter);
+    });
+    const visible = visibleProjects();
+    const active = visible.find(tab => tab.getAttribute("aria-selected") === "true") || visible[0];
+    if (active) selectProject(active.dataset.project, false, true);
     playSound("switch");
-
-    if (filter === "all") {
-      projectTabs.forEach(t => { t.hidden = false; });
-    } else {
-      projectTabs.forEach(t => {
-        const categories = (t.dataset.category || "").split(" ");
-        const matches = categories.includes(filter);
-        t.hidden = !matches;
-      });
-      // If current tab is hidden, switch to the first visible one
-      const currentTab = projectTabs.find(t => t.getAttribute("aria-selected") === "true");
-      if (currentTab && currentTab.hidden) {
-        const firstVisible = projectTabs.find(t => !t.hidden);
-        if (firstVisible) selectProject(firstVisible.dataset.project);
-      }
-    }
   });
 });
 
@@ -1135,7 +1133,7 @@ const projects = {
     need: "Students and scholarship coordinators previously relied on unorganized Facebook announcement comments and crowded in-person queues at the SAC Gymnasium to check stipend releases, causing confusion, missed payout batches, and verification fraud.",
     approach: "Built a full-stack Next.js 14 Progressive Web App with React 18, TypeScript, and Tailwind CSS. Features anti-fraud 12-digit DepEd LRN validation, dynamic digital QR stipend claiming passes for SAC Gym verification, live schedule alerts for UniFAST TES (₱20,000/sem) and TDP-TES (₱7,500/sem), an AI guidance advisor (Schola), and an administrative console deployed on Vercel.",
     tools: ["Next.js 14", "React 18", "TypeScript", "Tailwind CSS", "Lucide React", "PWA", "Vercel", "DepEd LRN Validation", "AI Advisor"],
-    live: "https://sac-ispso.vercel.app",
+    live: null,
     repo: "https://github.com/kylho1231/ISPSO"
   },
   motorelease: {
@@ -1345,34 +1343,32 @@ const skillStories = {
   }
 };
 
-const skillItems = $$("#skills-list li");
+const skillItems = $$("#skills-list button");
 const skillInsight = $("#skill-insight");
 const skillInsightText = $("#skill-insight-text");
 const skillInsightLink = $("#skill-insight-link");
+const initialInsight = skillInsightText?.textContent;
 
 skillItems.forEach(item => {
   item.addEventListener("click", () => {
     const tech = item.dataset.tech;
     const story = skillStories[tech];
-    skillItems.forEach(i => i.classList.remove("is-selected"));
-    item.classList.add("is-selected");
+    skillItems.forEach(button => button.setAttribute("aria-pressed", String(button === item)));
     playSound("click");
 
     if (story && skillInsightText) {
       if (skillInsight) skillInsight.classList.add("has-focus");
-      skillInsightText.innerHTML = `<strong>${item.textContent}:</strong> ${story.desc}`;
+      const name = document.createElement("strong");
+      name.textContent = item.textContent;
+      skillInsightText.replaceChildren(name, " — " + story.desc);
+      if (!motion.matches) {
+        skillInsightText.animate([{ opacity: .35, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+          { duration: 220, easing: "ease-out" });
+      }
       if (skillInsightLink && story.project) {
         skillInsightLink.hidden = false;
-        skillInsightLink.textContent = `Jump to ${projects[story.project].title.split("—")[0]} →`;
-        skillInsightLink.onclick = () => {
-          if (projectTabs.length) {
-            selectProject(story.project);
-            const workSection = $("#work");
-            if (workSection) workSection.scrollIntoView({ behavior: "smooth" });
-          } else {
-            window.location.href = `projects.html?project=${encodeURIComponent(story.project)}`;
-          }
-        };
+        $("span", skillInsightLink).textContent = "View " + projects[story.project].title.split("—")[0].trim();
+        skillInsightLink.href = `projects.html?project=${encodeURIComponent(story.project)}`;
       }
     }
   });
@@ -1382,6 +1378,13 @@ $$("[data-skill-filter]").forEach(button => button.addEventListener("click", () 
   const filter = button.dataset.skillFilter;
   $$("[data-skill-filter]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   $$("[data-skill]").forEach(item => { item.hidden = filter !== "all" && item.dataset.skill !== filter; });
+  const selected = skillItems.find(item => item.getAttribute("aria-pressed") === "true");
+  if (selected?.closest("[hidden]")) {
+    selected.setAttribute("aria-pressed", "false");
+    skillInsight.classList.remove("has-focus");
+    skillInsightText.textContent = initialInsight;
+    skillInsightLink.hidden = true;
+  }
   const count = $$("[data-skill]:not([hidden])").length;
   $("#skill-status").textContent = `Showing ${count} ${filter === "all" ? "tools" : `${filter} tools`}.`;
   playSound("switch");
@@ -1410,8 +1413,7 @@ const topicConfigs = {
 
 topicPills.forEach(pill => {
   pill.addEventListener("click", () => {
-    topicPills.forEach(p => p.classList.remove("active"));
-    pill.classList.add("active");
+    topicPills.forEach(p => p.setAttribute("aria-pressed", String(p === pill)));
     playSound("click");
     const topic = pill.dataset.topic;
     const config = topicConfigs[topic];
@@ -1427,7 +1429,7 @@ if (copyEmailBtn) {
     try {
       await navigator.clipboard.writeText("jhonkylhoestraboofficial@gmail.com");
       playSound("success");
-      notify("Email address copied: jhonkylhoestraboofficial@gmail.com ✉️");
+      notify("Email address copied: jhonkylhoestraboofficial@gmail.com");
     } catch {
       notify("Email: jhonkylhoestraboofficial@gmail.com");
     }
@@ -1616,6 +1618,8 @@ if (projectTabs.length) {
   const deepLinkedProject = params.get("project") || (window.location.hash ? window.location.hash.slice(1) : "");
   if (deepLinkedProject && projectTabs.some(tab => tab.dataset.project === deepLinkedProject)) {
     selectProject(deepLinkedProject, false, true);
+    // A hidden tab panel cannot be targeted by a fragment until it is selected.
+    document.getElementById("panel-" + deepLinkedProject)?.scrollIntoView({ behavior: "instant" });
   }
 }
 
@@ -1636,24 +1640,6 @@ function setupReveals() {
 setupReveals();
 motion.addEventListener("change", setupReveals);
 document.addEventListener("focusin", event => event.target.closest("[data-reveal]")?.classList.add("is-visible"));
-
-/* ----------------------------------------------------
-   Interactive Portrait Tilt
----------------------------------------------------- */
-const portrait = $("[data-tilt]");
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-if (portrait) {
-  portrait.addEventListener("pointermove", event => {
-    if (motion.matches || !finePointer.matches || event.pointerType !== "mouse") return;
-    const rect = portrait.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - .5;
-    const y = (event.clientY - rect.top) / rect.height - .5;
-    portrait.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) rotate(1deg)`;
-  });
-  portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
-  motion.addEventListener("change", () => { portrait.style.transform = ""; });
-}
-
 
 /* ----------------------------------------------------
    Aerial Cinematography & Drone Reel Showcase
